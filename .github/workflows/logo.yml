@@ -18,9 +18,8 @@ jobs:
           m=re.search(r'<meta property="og:image" content="([^"]+)"',html)
           print("og:image:",m and m.group(1))
           url=m.group(1)
-          url=re.sub(r"=s\d+[^\s\"]*$","=s512-c-k-c0x00ffffff-no-rj",url)
-          data=urllib.request.urlopen(urllib.request.Request(url,headers=ua),timeout=30).read()
-          p=pathlib.Path("assets/img/logo-canal.jpg"); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(data)
+                    data=urllib.request.urlopen(urllib.request.Request(url,headers=ua),timeout=30).read()
+          p=pathlib.Path("assets/img/logo-canal-original.jpg"); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(data)
           print("guardado",len(data),"bytes")
           PY
       - run: |
