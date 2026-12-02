@@ -53,10 +53,10 @@ def header(actual):
     items = [("Inicio", "/"), ("Artículos", "/articulos/"), ("Categorías", "/categorias/")]
     links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if actual == u else ""}>{t}</a>' for t, u in items)
     return (f'<header class="site-head"><div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a>'
-            f'<nav class="site-nav" aria-label="Menú principal">{links}<a href="https://www.youtube.com/@CodexLudus">YouTube</a></nav></div></header>')
+            f'<nav class="site-nav" aria-label="Menú principal">{links}<a href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a></nav></div></header>')
 
 FOOTER = ('<footer class="site-foot"><div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
-          '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="https://www.youtube.com/@CodexLudus">Canal de YouTube</a></span></div></footer>')
+          '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>')
 
 def tarjeta(p):
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
