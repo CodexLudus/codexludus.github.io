@@ -57,3 +57,5 @@ blockquote{margin:24px 0;padding-left:18px;border-left:2px solid var(--rule);col
 .site-foot .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 .site-foot a{color:var(--soft)}
 @media(max-width:600px){body{font-size:17px}.post-list li{grid-template-columns:1fr}.post-list img{order:-1}table{font-size:13px}th,td{padding:6px 4px}}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand img{width:32px;height:32px;border-radius:50%}
