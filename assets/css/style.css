@@ -59,3 +59,6 @@ blockquote{margin:24px 0;padding-left:18px;border-left:2px solid var(--rule);col
 @media(max-width:600px){body{font-size:17px}.post-list li{grid-template-columns:1fr}.post-list img{order:-1}table{font-size:13px}th,td{padding:6px 4px}}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .brand img{width:32px;height:32px;border-radius:50%}
+.comments{border-top:1px solid var(--rule);margin-top:48px;padding-top:24px}
+.comments h2{margin-top:0}
+.comments .note{font:400 14px/1.5 "Inter Tight",system-ui,sans-serif;color:var(--soft)}
