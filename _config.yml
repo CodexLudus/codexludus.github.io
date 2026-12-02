@@ -1,2 +1,4 @@
 exclude:
   - CLAUDE.md
+  - build.py
+  - posts.json
