@@ -5,3 +5,12 @@ assets/img/steam-1776380-shot0.jpg
 assets/img/steam-2238900-header.jpg
 assets/img/steam-2238900-shot0.jpg
 # lista de imagenes
+url: assets/img/ps-fdr-cover.png https://image.api.playstation.com/vulcan/img/cfn/11307YyPbSKG1X10DBSC_O4IOmd8ehAOr0UajF9DEXnMppWgfmNfbg0lwXnTYYL1qaS2EUpULiJxUyitPB3h_HgsxHgpr-7Q.png
+url: assets/img/ps-fdr-shot1.jpg https://image.api.playstation.com/vulcan/img/cfn/11307W31vuczdMwkm0lnl1-MRZXuTN4ii_Ci8O8dtNsMWWHgQLr47qoRx80jWhbGBNO_DXhXp68cTsQe_75Y7LkihycU2EVh.jpg
+url: assets/img/ps-fdr-shot2.jpg https://image.api.playstation.com/vulcan/img/cfn/11307gjkUweiogLqc_THAdVoHXDY1Dj70wNv3yEvbjVh8V_40E3BAOf4PjO1olvUe8x0-ojO3at5VMcwWsw1H9Znd40disLF.jpg
+url: assets/img/ps-tteot-cover.jpg https://image.api.playstation.com/cdn/EP0082/CUSA06379_00/cUniPDd1VKb48AoZ17XVoFJqPRFV1kLj.jpg
+url: assets/img/ps-tteot-shot1.jpg https://image.api.playstation.com/cdn/EP0082/CUSA06379_00/FREE_CONTENTcUg74e4rEyyfiQb9mWtt/1.jpg
+url: assets/img/ps-tteot-shot2.jpg https://image.api.playstation.com/cdn/EP0082/CUSA06379_00/FREE_CONTENTt65S8eSmbm0rLZY6nyb1/2.jpg
+url: assets/img/ps-iaf-cover.png https://image.api.playstation.com/cdn/EP0082/CUSA03219_00/MZTKBrX6Mumddwr0thF3ksos9M9GtHur.png
+url: assets/img/ps-iaf-shot1.jpg https://image.api.playstation.com/cdn/EP0082/CUSA03219_00/FREE_CONTENTJDBbvsmRF66TaPXEy0ah/PREVIEW_SCREENSHOT1_492569.jpg
+url: assets/img/ps-iaf-shot2.jpg https://image.api.playstation.com/cdn/EP0082/CUSA03219_00/FREE_CONTENTtnjavzCfkLo7ETISdJyE/PREVIEW_SCREENSHOT2_492569.jpg

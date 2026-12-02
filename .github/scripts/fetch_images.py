@@ -16,6 +16,23 @@ for f in list(root.rglob("*.html")) + [root / ".github/image-requests.txt"]:
     if f.exists():
         wanted.update(PAT.findall(f.read_text(encoding="utf-8", errors="ignore")))
 
+# Imagenes de tiendas oficiales por URL directa: lineas "url: assets/img/NOMBRE URL"
+OFICIALES = ("https://image.api.playstation.com/", "https://assets.nintendo.com/", "https://store-images.s-microsoft.com/")
+req = root / ".github/image-requests.txt"
+if req.exists():
+    for line in req.read_text().splitlines():
+        if line.startswith("url: "):
+            dest, url = line[5:].split()
+            dest = root / dest
+            if dest.exists() or not url.startswith(OFICIALES) or not str(dest).startswith("assets/img/"):
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                dest.write_bytes(get(url))
+                print("OK", dest, dest.stat().st_size)
+            except Exception as e:
+                print("ERROR", url, e)
+
 cache = {}
 for appid, kind in sorted(wanted):
     dest = root / f"assets/img/steam-{appid}-{kind}.jpg"
