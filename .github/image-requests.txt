@@ -1,0 +1,6 @@
+assets/img/steam-609150-header.jpg
+assets/img/steam-609150-shot0.jpg
+assets/img/steam-1776380-header.jpg
+assets/img/steam-1776380-shot0.jpg
+assets/img/steam-2238900-header.jpg
+assets/img/steam-2238900-shot0.jpg
