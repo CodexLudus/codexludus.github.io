@@ -23,4 +23,6 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 
 ## Estructura
 - Posts en articulos/<slug>/index.html usando assets/css/style.css.
-- Al publicar: añadir el post a index.html y a sitemap.xml.
+- Cada post se registra en posts.json (slug, title, summary, date, image, categories, tags, keywords).
+- Categorías definidas en build.py (CATEGORIAS); se pueden añadir nuevas cuando haga falta. Claude elige la categoría de cada post.
+- Tras añadir o cambiar un post, ejecutar `python3 build.py`: regenera portada, archivo con buscador (/articulos/), categorías, menú y pie comunes de cada artículo, y sitemap.xml.

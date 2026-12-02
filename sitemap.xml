@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://codexludus.github.io/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://codexludus.github.io/articulos/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://codexludus.github.io/categorias/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://codexludus.github.io/categorias/sagas/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://codexludus.github.io/categorias/historia-y-desarrollo/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://codexludus.github.io/categorias/curiosidades/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://codexludus.github.io/articulos/saga-star-ocean/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

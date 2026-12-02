@@ -62,3 +62,37 @@ blockquote{margin:24px 0;padding-left:18px;border-left:2px solid var(--rule);col
 .comments{border-top:1px solid var(--rule);margin-top:48px;padding-top:24px}
 .comments h2{margin-top:0}
 .comments .note{font:400 14px/1.5 "Inter Tight",system-ui,sans-serif;color:var(--soft)}
+.site-head{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.site-head .wrap{padding-block:14px}
+.site-nav{flex-wrap:wrap;gap:6px 18px}
+.site-nav a{padding:6px 0}
+.site-nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.section-title{font-size:15px;font-weight:600;color:var(--soft);margin:36px 0 0;letter-spacing:0}
+.more{margin-top:24px;font:500 16px/1.4 "Inter Tight",system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-block;font:500 13px/1 "Inter Tight",system-ui,sans-serif;color:var(--soft);background:var(--tint);border:1px solid var(--rule);border-radius:999px;padding:7px 11px;text-decoration:none;cursor:pointer}
+a.chip:hover,button.chip:hover{color:var(--ink);border-color:var(--soft)}
+button.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.meta .chips{display:inline-flex;margin:0 0 0 10px;vertical-align:middle}
+.search{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}
+.search label{font:600 14px/1 "Inter Tight",system-ui,sans-serif}
+.search input{font:400 16px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;width:100%}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.filters{margin:0 0 8px}
+.count{font:400 14px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--soft);margin:12px 0 4px}
+.year h2{font-size:22px;margin:28px 0 4px}
+.archive{list-style:none;margin:0;padding:0}
+.archive li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.archive li a{font:600 17px/1.35 "Inter Tight",system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.archive li a:hover{color:var(--accent)}
+.archive .date{font:400 14px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--soft);white-space:nowrap}
+.empty{color:var(--soft)}
+.cat-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:16px}
+.cat-list li{background:var(--tint);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.cat-list h2{font-size:21px;margin:0 0 6px}
+.cat-list h2 a{color:var(--ink);text-decoration:none}
+.cat-list p{font-size:16px;margin:0 0 8px;color:var(--soft)}
+.crumbs{font:500 14px/1.4 "Inter Tight",system-ui,sans-serif;margin:0 0 8px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media(max-width:600px){.site-head .wrap{padding-block:10px;gap:4px}.brand{font-size:18px}.site-nav{gap:4px 16px;font-size:15px}.meta .chips{display:flex;margin:8px 0 0}}
+.cat-list .date{font:400 14px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--soft)}

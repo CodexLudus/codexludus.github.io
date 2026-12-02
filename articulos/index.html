@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todos los artículos | Codex Ludus</title>
+<meta name="description" content="Listado completo de artículos de Codex Ludus, con buscador.">
+<link rel="canonical" href="https://codexludus.github.io/articulos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Todos los artículos | Codex Ludus">
+<meta property="og:description" content="Listado completo de artículos de Codex Ludus, con buscador.">
+<meta property="og:image" content="https://codexludus.github.io/assets/img/logo-canal.jpg">
+<link rel="icon" href="/assets/img/logo-canal.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a><nav class="site-nav" aria-label="Menú principal"><a href="/">Inicio</a><a href="/articulos/" aria-current="page">Artículos</a><a href="/categorias/">Categorías</a><a href="https://www.youtube.com/@CodexLudus">YouTube</a></nav></div></header>
+<main><div class="wrap">
+<h1>Todos los artículos</h1>
+<p class="lede">El archivo completo del blog. Busca por juego, saga, estudio o plataforma, o filtra con las etiquetas.</p>
+<div class="search"><label for="q">Buscar</label><input id="q" type="search" placeholder="Por ejemplo: Star Ocean, PS2, Square Enix" autocomplete="off"></div>
+<div class="chips filters" role="group" aria-label="Filtrar por etiqueta"><button type="button" class="chip" aria-pressed="false" data-tag="Nintendo">Nintendo</button><button type="button" class="chip" aria-pressed="false" data-tag="PC">PC</button><button type="button" class="chip" aria-pressed="false" data-tag="PlayStation">PlayStation</button><button type="button" class="chip" aria-pressed="false" data-tag="Retro">Retro</button><button type="button" class="chip" aria-pressed="false" data-tag="RPG">RPG</button><button type="button" class="chip" aria-pressed="false" data-tag="Square Enix">Square Enix</button><button type="button" class="chip" aria-pressed="false" data-tag="tri-Ace">tri-Ace</button><button type="button" class="chip" aria-pressed="false" data-tag="Xbox">Xbox</button></div>
+<p class="count" id="count" aria-live="polite"></p>
+<section class="year" data-year="2026"><h2>2026</h2><ul class="archive"><li data-text="treinta años viajando entre estrellas: así es la saga star ocean todos los juegos de la saga de tri-ace contados uno a uno: de qué va cada uno, cómo se juega, dónde jugarlo hoy y qué te espera si vas a por el platino. sagas playstation nintendo xbox pc retro rpg square enix tri-ace ps1 playstation 1 ps2 ps3 ps4 ps5 psp ps vita switch switch 2 super famicom super nintendo game boy color xbox 360 xbox one xbox series steam móviles valkyrie profile first departure the second story blue sphere till the end of time the last hope integrity and faithlessness the divine force trofeos platino" data-tags="PlayStation|Nintendo|Xbox|PC|Retro|RPG|Square Enix|tri-Ace"><a href="/articulos/saga-star-ocean/">Treinta años viajando entre estrellas: así es la saga Star Ocean</a><span class="date">2 de diciembre de 2026</span></li></ul></section>
+<p class="empty" id="empty" hidden>No hay ningún artículo que coincida. Prueba con otra palabra.</p>
+</div></main>
+<footer class="site-foot"><div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span><span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="https://www.youtube.com/@CodexLudus">Canal de YouTube</a></span></div></footer>
+<script>
+{
+const q=document.getElementById('q'),items=[...document.querySelectorAll('.archive li')],years=[...document.querySelectorAll('.year')],btns=[...document.querySelectorAll('.filters .chip')],count=document.getElementById('count'),empty=document.getElementById('empty');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const total=items.length;
+function apply(){
+  const words=norm(q.value).split(/\s+/).filter(Boolean);
+  const tags=btns.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.tag);
+  let n=0;
+  items.forEach(li=>{const t=norm(li.dataset.text),lt=li.dataset.tags.split('|');const ok=words.every(w=>t.includes(w))&&tags.every(x=>lt.includes(x));li.hidden=!ok;if(ok)n++;});
+  years.forEach(y=>{y.hidden=![...y.querySelectorAll('li')].some(li=>!li.hidden);});
+  count.textContent=n===total?total+(total===1?' artículo':' artículos'):n+' de '+total+(total===1?' artículo':' artículos');
+  empty.hidden=n>0;
+}
+q.addEventListener('input',apply);
+btns.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');apply();}));
+const p=new URLSearchParams(location.search);if(p.get('q')){q.value=p.get('q');}
+apply();
+}
+</script>
+</body>
+</html>

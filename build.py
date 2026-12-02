@@ -1,0 +1,199 @@
+"""Genera las páginas de índice del blog a partir de posts.json.
+
+Uso: python3 build.py
+Crea o actualiza: index.html (portada), articulos/index.html (archivo con buscador),
+categorias/index.html, categorias/<slug>/index.html, sitemap.xml, y actualiza la
+cabecera y el pie de cada artículo para que todos compartan el mismo menú.
+"""
+import html, json, pathlib, re, unicodedata
+
+ROOT = pathlib.Path(__file__).parent
+SITE = "https://codexludus.github.io"
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+         "septiembre", "octubre", "noviembre", "diciembre"]
+CATEGORIAS = {
+    "Sagas": "Guías completas de sagas: todos sus juegos, cómo se juegan, dónde jugarlos hoy y qué esperar de sus trofeos.",
+    "Historia y desarrollo": "Cómo se hicieron los juegos, los estudios que los crearon y las consolas que marcaron cada época.",
+    "Curiosidades": "Detalles poco conocidos, secretos, cameos y anécdotas contrastadas.",
+}
+PORTADA_MAX = 10
+
+esc = lambda s: html.escape(str(s), quote=True)
+
+def slugify(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+def fecha(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} de {MESES[int(m) - 1]} de {y}"
+
+def head(title, desc, path, image="/assets/img/logo-canal.jpg", extra=""):
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE}{image}">
+<link rel="icon" href="/assets/img/logo-canal.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">{extra}
+</head>
+<body>
+"""
+
+def header(actual):
+    items = [("Inicio", "/"), ("Artículos", "/articulos/"), ("Categorías", "/categorias/")]
+    links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if actual == u else ""}>{t}</a>' for t, u in items)
+    return (f'<header class="site-head"><div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a>'
+            f'<nav class="site-nav" aria-label="Menú principal">{links}<a href="https://www.youtube.com/@CodexLudus">YouTube</a></nav></div></header>')
+
+FOOTER = ('<footer class="site-foot"><div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
+          '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="https://www.youtube.com/@CodexLudus">Canal de YouTube</a></span></div></footer>')
+
+def tarjeta(p):
+    cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
+    return (f'<li><div><h2><a href="/articulos/{p["slug"]}/">{esc(p["title"])}</a></h2><p>{esc(p["summary"])}</p>'
+            f'<div class="date">{fecha(p["date"])}</div><div class="chips">{cats}</div></div>'
+            f'<a href="/articulos/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{p["image"]}" alt="" width="460" height="215" loading="lazy"></a></li>')
+
+def escribir(rel, contenido):
+    f = ROOT / rel
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(contenido, encoding="utf-8")
+
+posts = sorted(json.loads((ROOT / "posts.json").read_text(encoding="utf-8")), key=lambda p: p["date"], reverse=True)
+for p in posts:
+    for c in p["categories"]:
+        assert c in CATEGORIAS, f"Categoría desconocida: {c}"
+
+# Portada
+lista = "\n".join(tarjeta(p) for p in posts[:PORTADA_MAX])
+mas = f'<p class="more"><a href="/articulos/">Ver los {len(posts)} artículos</a></p>' if len(posts) > PORTADA_MAX else ""
+escribir("index.html", head("Codex Ludus | La memoria del videojuego, abierta a todos",
+    "Sagas, historias de desarrollo y curiosidades de los videojuegos, contrastadas y con sus fuentes.", "/")
+    + header("/") + f"""
+<main><div class="wrap">
+<h1>La memoria del videojuego, abierta a todos</h1>
+<p class="lede">Detrás de cada juego que nos marcó hay una historia que merece quedarse en algún sitio. Aquí las reunimos: de dónde vienen, cómo se hicieron y qué los hace únicos. Todo contrastado, con sus fuentes y sin candados.</p>
+<h2 class="section-title">Últimos artículos</h2>
+<ul class="post-list">
+{lista}
+</ul>
+{mas}
+</div></main>
+{FOOTER}
+</body>
+</html>
+""")
+
+# Archivo con buscador
+etiquetas = sorted({t for p in posts for t in p["tags"]}, key=str.lower)
+por_anio = {}
+for p in posts:
+    por_anio.setdefault(p["date"][:4], []).append(p)
+bloques = []
+for anio, ps in por_anio.items():
+    filas = "".join(
+        f'<li data-text="{esc((p["title"] + " " + p["summary"] + " " + " ".join(p["categories"] + p["tags"] + p.get("keywords", []))).lower())}" data-tags="{esc("|".join(p["tags"]))}">'
+        f'<a href="/articulos/{p["slug"]}/">{esc(p["title"])}</a><span class="date">{fecha(p["date"])}</span></li>' for p in ps)
+    bloques.append(f'<section class="year" data-year="{anio}"><h2>{anio}</h2><ul class="archive">{filas}</ul></section>')
+chips = "".join(f'<button type="button" class="chip" aria-pressed="false" data-tag="{esc(t)}">{esc(t)}</button>' for t in etiquetas)
+escribir("articulos/index.html", head("Todos los artículos | Codex Ludus", "Listado completo de artículos de Codex Ludus, con buscador.", "/articulos/")
+    + header("/articulos/") + f"""
+<main><div class="wrap">
+<h1>Todos los artículos</h1>
+<p class="lede">El archivo completo del blog. Busca por juego, saga, estudio o plataforma, o filtra con las etiquetas.</p>
+<div class="search"><label for="q">Buscar</label><input id="q" type="search" placeholder="Por ejemplo: Star Ocean, PS2, Square Enix" autocomplete="off"></div>
+<div class="chips filters" role="group" aria-label="Filtrar por etiqueta">{chips}</div>
+<p class="count" id="count" aria-live="polite"></p>
+{''.join(bloques)}
+<p class="empty" id="empty" hidden>No hay ningún artículo que coincida. Prueba con otra palabra.</p>
+</div></main>
+{FOOTER}
+<script>
+{{
+const q=document.getElementById('q'),items=[...document.querySelectorAll('.archive li')],years=[...document.querySelectorAll('.year')],btns=[...document.querySelectorAll('.filters .chip')],count=document.getElementById('count'),empty=document.getElementById('empty');
+const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+const total=items.length;
+function apply(){{
+  const words=norm(q.value).split(/\\s+/).filter(Boolean);
+  const tags=btns.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.tag);
+  let n=0;
+  items.forEach(li=>{{const t=norm(li.dataset.text),lt=li.dataset.tags.split('|');const ok=words.every(w=>t.includes(w))&&tags.every(x=>lt.includes(x));li.hidden=!ok;if(ok)n++;}});
+  years.forEach(y=>{{y.hidden=![...y.querySelectorAll('li')].some(li=>!li.hidden);}});
+  count.textContent=n===total?total+(total===1?' artículo':' artículos'):n+' de '+total+(total===1?' artículo':' artículos');
+  empty.hidden=n>0;
+}}
+q.addEventListener('input',apply);
+btns.forEach(b=>b.addEventListener('click',()=>{{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');apply();}}));
+const p=new URLSearchParams(location.search);if(p.get('q')){{q.value=p.get('q');}}
+apply();
+}}
+</script>
+</body>
+</html>
+""")
+
+# Categorías
+cat_items = []
+for c, desc in CATEGORIAS.items():
+    ps = [p for p in posts if c in p["categories"]]
+    s = slugify(c)
+    n = f'{len(ps)} artículo' + ("" if len(ps) == 1 else "s")
+    cat_items.append(f'<li><h2><a href="/categorias/{s}/">{esc(c)}</a></h2><p>{esc(desc)}</p><div class="date">{n}</div></li>')
+    cuerpo = "\n".join(tarjeta(p) for p in ps) if ps else ""
+    vacio = "" if ps else '<p class="empty">Todavía no hay artículos en esta categoría. Pronto.</p>'
+    escribir(f"categorias/{s}/index.html", head(f"{c} | Codex Ludus", desc, f"/categorias/{s}/")
+        + header("/categorias/") + f"""
+<main><div class="wrap">
+<p class="crumbs"><a href="/categorias/">Categorías</a></p>
+<h1>{esc(c)}</h1>
+<p class="lede">{esc(desc)}</p>
+<ul class="post-list">
+{cuerpo}
+</ul>
+{vacio}
+</div></main>
+{FOOTER}
+</body>
+</html>
+""")
+escribir("categorias/index.html", head("Categorías | Codex Ludus", "Los artículos de Codex Ludus organizados por categorías.", "/categorias/")
+    + header("/categorias/") + f"""
+<main><div class="wrap">
+<h1>Categorías</h1>
+<p class="lede">Los artículos del blog, agrupados por lo que cuentan.</p>
+<ul class="cat-list">
+{''.join(cat_items)}
+</ul>
+</div></main>
+{FOOTER}
+</body>
+</html>
+""")
+
+# Cabecera y pie comunes en cada artículo
+for p in posts:
+    f = ROOT / "articulos" / p["slug"] / "index.html"
+    s = f.read_text(encoding="utf-8")
+    s = re.sub(r'<header class="site-head">.*?</header>', lambda m: header("/articulos/"), s, count=1, flags=re.S)
+    s = re.sub(r'<footer class="site-foot">.*?</footer>', lambda m: FOOTER, s, count=1, flags=re.S)
+    cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
+    s = re.sub(r'<div class="meta">(.*?)(?:<span class="chips">.*?</span>)?</div>', lambda m: f'<div class="meta">{m.group(1)}<span class="chips">{cats}</span></div>', s, count=1, flags=re.S)
+    f.write_text(s, encoding="utf-8")
+
+# Mapa del sitio
+urls = ["/", "/articulos/", "/categorias/"] + [f"/categorias/{slugify(c)}/" for c in CATEGORIAS] + [f"/articulos/{p['slug']}/" for p in posts]
+hoy = posts[0]["date"] if posts else ""
+mod = {f"/articulos/{p['slug']}/": p["date"] for p in posts}
+escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{mod.get(u, hoy)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+print(f"OK: {len(posts)} artículo(s)")
