@@ -1,0 +1,19 @@
+name: Prueba descarga de imagenes
+on:
+  push:
+    paths: [".github/image-test.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/fetch_images.py .github/image-test.txt .github/image-test-output
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add .github/image-test-output
+          git commit -m "Prueba: imagenes descargadas" || echo "nada que commitear"
+          git push
