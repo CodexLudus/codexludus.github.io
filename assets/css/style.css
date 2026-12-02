@@ -1,0 +1,59 @@
+/* VOICE everyday, calm reading
+   IDEA a well-set book page: the codex of the name, quiet margins, one ink
+   PICTURE the official cover of each game, full column width, captioned with its source
+   COLOUR white / near-black ink, one cobalt for links and marks, warm grey rules; night is the same page in dark
+   TYPE Literata (reading) + Inter Tight (titles, nav, labels)
+   LAYOUT single centred reading column ~68ch; header one line; phone same column with 16px gutters */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#1b1c20,#e6e4df);--soft:light-dark(#5d5f66,#a3a29c);--rule:light-dark(#e6e3dc,#2b2c31);--tint:light-dark(#f6f5f1,#1a1b1f);--accent:light-dark(#2f44c4,#9aa8ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Literata",Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:44rem;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.site-head{border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-block:20px}
+.brand{font:600 20px/1.2 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site-nav{display:flex;gap:20px;font:500 15px/1 "Inter Tight",system-ui,sans-serif}
+.site-nav a{color:var(--soft);text-decoration:none}
+.site-nav a:hover{color:var(--ink)}
+main{padding-block:clamp(32px,6vw,64px)}
+h1,h2,h3{font-family:"Inter Tight",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;font-weight:650}
+h1{font-size:clamp(32px,5vw,44px);margin:0 0 16px}
+h2{font-size:26px;margin:2.2em 0 .5em}
+h3{font-size:20px;margin:1.8em 0 .4em}
+p{margin:0 0 1.1em}
+.lede{font-size:20px;color:var(--soft);margin-bottom:28px}
+.meta{font:400 15px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--soft);margin-bottom:32px}
+figure{margin:32px 0}
+figure img{border-radius:6px;width:100%}
+figcaption{font:400 14px/1.45 "Inter Tight",system-ui,sans-serif;color:var(--soft);margin-top:8px}
+.toc{background:var(--tint);border-radius:8px;padding:16px 20px;margin:28px 0;font:400 16px/1.6 "Inter Tight",system-ui,sans-serif}
+.toc strong{display:block;margin-bottom:4px}
+.toc ol{margin:0;padding-left:1.2em}
+.scroll{overflow-x:auto;margin:24px 0}
+table{border-collapse:collapse;width:100%;font:400 15px/1.45 "Inter Tight",system-ui,sans-serif}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+blockquote{margin:24px 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--soft)}
+.sources{border-top:1px solid var(--rule);margin-top:48px;padding-top:20px;font:400 15px/1.55 "Inter Tight",system-ui,sans-serif}
+.sources h2{font-size:18px;margin:0 0 8px}
+.sources ol{padding-left:1.2em;margin:0}
+.sources li{overflow-wrap:anywhere;margin-bottom:4px}
+.post-list{list-style:none;margin:0;padding:0}
+.post-list li{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:20px;padding-block:24px;border-top:1px solid var(--rule)}
+.post-list li:last-child{border-bottom:1px solid var(--rule)}
+.post-list h2{font-size:22px;margin:0 0 6px}
+.post-list h2 a{color:var(--ink);text-decoration:none}
+.post-list h2 a:hover{color:var(--accent)}
+.post-list p{margin:0;font-size:16px;color:var(--soft)}
+.post-list .date{font:400 14px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--soft);margin-top:8px}
+.post-list img{border-radius:4px;aspect-ratio:460/215;object-fit:cover}
+.site-foot{border-top:1px solid var(--rule);font:400 14px/1.5 "Inter Tight",system-ui,sans-serif;color:var(--soft)}
+.site-foot .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.site-foot a{color:var(--soft)}
+@media(max-width:600px){body{font-size:17px}.post-list li{grid-template-columns:1fr}.post-list img{order:-1}table{font-size:13px}th,td{padding:6px 4px}}
