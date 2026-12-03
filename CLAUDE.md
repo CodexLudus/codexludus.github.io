@@ -17,7 +17,10 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Fuentes: todas enlazadas al final, incluidas las de trofeos, logros y tiendas.
 
 ## Tiendas y plataformas (todas, siempre)
-- Revisar TODAS las tiendas oficiales en España para cada juego: PlayStation Store, Xbox Store, Nintendo eShop y Steam como mínimo, más otras si existen (móviles: App Store y Google Play; otras tiendas de PC si es la única vía).
+- Revisar TODAS las tiendas oficiales en España para cada juego: PlayStation Store, Xbox Store, Nintendo eShop y Steam como mínimo, más otras si existen (móviles: App Store y Google Play).
+- En PC, además de Steam, revisar siempre GOG y Epic Games Store: la variedad de tiendas es una ventaja del PC. Si el juego está en ellas, nombrarlas en el texto del juego y enlazarlas en la tabla "Dónde jugar hoy". Si no está, no decir nada (no poner "no está en GOG/Epic").
+  - GOG: buscar en el catálogo (catalog.gog.com con countryCode=ES) y abrir la ficha gog.com/es/game/<slug>.
+  - Epic: su web bloquea la comprobación automática, así que se usa egdata.app (región España) para confirmar que el juego está a la venta y sacar el enlace exacto (botón "View Store Page" > "Web Browser", que da el slug). Enlace final: store.epicgames.com/es-ES/p/<slug>. Si alguien avisa de un enlace roto, se revisa a mano.
 - Comprobar cada enlace abriendo la página real de la tienda (región es-es); no deducir URLs. Si un juego tiene página pero no se puede comprar, o fue retirado, decirlo.
 - Tabla final "Dónde jugar hoy" con enlaces a todas las tiendas comprobadas y la fecha de comprobación. Explicar las ausencias (por qué un juego no está en una plataforma).
 - No mencionar catálogos de suscripción (Game Pass, PlayStation Plus Extra/Premium, etc.): cambian demasiado y el artículo envejece mal.
