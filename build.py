@@ -41,6 +41,7 @@ def head(title, desc, path, image="/assets/img/logo-canal.jpg", extra=""):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{SITE}{image}">
+<meta name="google-site-verification" content="S9ADnGxBc_Ku_GOzrHphLwQ447avkSz921TxTCTraQY">
 <link rel="icon" href="/assets/img/logo-canal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
