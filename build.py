@@ -56,7 +56,8 @@ def header(actual):
             f'<nav class="site-nav" aria-label="Menú principal">{links}<a href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a></nav></div></header>')
 
 FOOTER = ('<footer class="site-foot"><div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
-          '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>')
+          '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>'
+          + '\n<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>')
 
 def tarjeta(p):
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
@@ -185,7 +186,7 @@ for p in posts:
     f = ROOT / "articulos" / p["slug"] / "index.html"
     s = f.read_text(encoding="utf-8")
     s = re.sub(r'<header class="site-head">.*?</header>', lambda m: header("/articulos/"), s, count=1, flags=re.S)
-    s = re.sub(r'<footer class="site-foot">.*?</footer>', lambda m: FOOTER, s, count=1, flags=re.S)
+    s = re.sub(r'<footer class="site-foot">.*?</footer>(\n<script data-goatcounter=[^\n]*</script>)?', lambda m: FOOTER, s, count=1, flags=re.S)
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
     s = re.sub(r'<div class="meta">(.*?)(?:<span class="chips">.*?</span>)?</div>', lambda m: f'<div class="meta">{m.group(1)}<span class="chips">{cats}</span></div>', s, count=1, flags=re.S)
     f.write_text(s, encoding="utf-8")
