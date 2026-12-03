@@ -50,15 +50,23 @@ def head(title, desc, path, image="/assets/img/logo-canal.jpg", extra=""):
 <body>
 """
 
+# Modo claro/oscuro: se aplica antes de pintar la página para que no parpadee
+THEME_INIT = "<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
+THEME_BTN = ('<button class="theme-toggle" type="button" aria-label="Cambiar modo de color" hidden>'
+             '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+             '<svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+             '</button>')
+
 def header(actual):
     items = [("Inicio", "/"), ("Artículos", "/articulos/"), ("Categorías", "/categorias/")]
     links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if actual == u else ""}>{t}</a>' for t, u in items)
-    return (f'<header class="site-head"><div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a>'
-            f'<nav class="site-nav" aria-label="Menú principal">{links}<a href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a></nav></div></header>')
+    return (f'<header class="site-head">{THEME_INIT}<div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a>'
+            f'<nav class="site-nav" aria-label="Menú principal">{links}<a href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a>{THEME_BTN}</nav></div></header>')
 
 FOOTER = ('<footer class="site-foot"><div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
           '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>'
-          + '\n<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>')
+          + '\n<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+          + '\n<script src="/assets/js/site.js" defer></script>')
 
 def tarjeta(p):
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
@@ -187,7 +195,7 @@ for p in posts:
     f = ROOT / "articulos" / p["slug"] / "index.html"
     s = f.read_text(encoding="utf-8")
     s = re.sub(r'<header class="site-head">.*?</header>', lambda m: header("/articulos/"), s, count=1, flags=re.S)
-    s = re.sub(r'<footer class="site-foot">.*?</footer>(\n<script data-goatcounter=[^\n]*</script>)?', lambda m: FOOTER, s, count=1, flags=re.S)
+    s = re.sub(r'<footer class="site-foot">.*?</footer>(\n<script (?:data-goatcounter=|src="/assets/js/site\.js")[^\n]*</script>)*', lambda m: FOOTER, s, count=1, flags=re.S)
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
     s = re.sub(r'<div class="meta">(.*?)(?:<span class="chips">.*?</span>)?</div>', lambda m: f'<div class="meta">{m.group(1)}<span class="chips">{cats}</span></div>', s, count=1, flags=re.S)
     f.write_text(s, encoding="utf-8")

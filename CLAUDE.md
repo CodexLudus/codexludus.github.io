@@ -48,3 +48,6 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Cada post se registra en posts.json (slug, title, summary, date, image, categories, tags, keywords).
 - Categorías definidas en build.py (CATEGORIAS); se pueden añadir nuevas cuando haga falta. Claude elige la categoría de cada post.
 - Tras añadir o cambiar un post, ejecutar `python3 build.py`: regenera portada, archivo con buscador (/articulos/), categorías, menú y pie comunes de cada artículo, y sitemap.xml.
+
+## Mejoras pendientes
+- Las ideas para la web que se hablan y no se implementan en el momento se apuntan en PENDIENTES.md (excluido de la web en _config.yml). Al implementarlas y publicarlas, se quitan de la lista.
