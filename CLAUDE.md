@@ -9,6 +9,25 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 4. Iterar hasta que Mincho lo apruebe.
 5. NUNCA publicar (push a main de un post nuevo o de cambios en uno publicado) sin un OK explícito de Mincho ("publica"). Push a main = publicado en la web.
 
+## Rigor y revisión (obligatorio antes de enseñar el borrador)
+- No enseñar borradores a medias: revisar todo antes de presentarlo. No hay prisa; mejor tarde y correcto.
+- Cada dato (fechas, plataformas, cifras, nombres, ventas, situación actual) contrastado con fuentes fiables; preferir fuentes oficiales (tiendas, notas de prensa, informes de la empresa) y luego Wikipedia y medios especializados. OKDiario nunca vale como fuente.
+- Si algo no se puede verificar, decirlo en el texto o quitarlo; nunca dar cifras de memoria.
+- Para la actualidad (estudios, empresas, juegos recientes), buscar las noticias más recientes antes de cerrar el texto y decir hasta qué fecha llega la información.
+- Fuentes: todas enlazadas al final, incluidas las de trofeos, logros y tiendas.
+
+## Tiendas y plataformas (todas, siempre)
+- Revisar TODAS las tiendas oficiales en España para cada juego: PlayStation Store, Xbox Store, Nintendo eShop y Steam como mínimo, más otras si existen (móviles: App Store y Google Play; otras tiendas de PC si es la única vía).
+- Comprobar cada enlace abriendo la página real de la tienda (región es-es); no deducir URLs. Si un juego tiene página pero no se puede comprar, o fue retirado, decirlo.
+- Tabla final "Dónde jugar hoy" con enlaces a todas las tiendas comprobadas y la fecha de comprobación. Explicar las ausencias (por qué un juego no está en una plataforma).
+- No mencionar catálogos de suscripción (Game Pass, PlayStation Plus Extra/Premium, etc.): cambian demasiado y el artículo envejece mal.
+
+## Trofeos y logros (cada juego, cada plataforma)
+- PlayStation: número total de trofeos y reparto (platino, oro, plata, bronce), si hay online, dificultad y horas estimadas según guías, partidas mínimas, perdibles y si la dificultad afecta. Investigar con guías (PowerPyx, PSTHC, PlayStationTrophies, PlatGet, etc.), nunca pedírselo a Mincho.
+- Xbox: número de logros y Gamerscore. Steam: número de logros. Nintendo no tiene logros: decirlo cuando el juego esté en Switch.
+- Si el juego no salió en PlayStation, hablar de "logros" (no de trofeos). En general el término es "trofeos", pero se adapta a la plataforma.
+- Si un dato de trofeos/logros no se puede confirmar, decirlo en lugar de inventarlo.
+
 ## Estilo
 - Español, tono divulgativo y cercano, riguroso con los datos.
 - Nada de lenguaje esquemático ni con pinta de ficha: prosa natural, que no parezca escrito por un robot.
