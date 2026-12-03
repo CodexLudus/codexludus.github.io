@@ -96,3 +96,15 @@ button.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accen
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 @media(max-width:600px){.site-head .wrap{padding-block:10px;gap:4px}.brand{font-size:18px}.site-nav{gap:4px 16px;font-size:15px}.meta .chips{display:flex;margin:8px 0 0}}
 .cat-list .date{font:400 14px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--soft)}
+@media(min-width:1000px){
+.wrap{max-width:74rem}
+.lede{max-width:46rem}
+main>.wrap>p,main>.wrap>.search,main>.wrap>.chips,main>.wrap>.count{max-width:46rem}
+.post-list li{grid-template-columns:minmax(0,1fr) 20rem;gap:32px;align-items:center}
+.post-list h2{font-size:24px}
+.post-list p{font-size:17px;max-width:44rem}
+article.wrap{display:grid;grid-template-columns:minmax(0,46rem) 17rem;column-gap:clamp(40px,5vw,80px);justify-content:space-between}
+article.wrap>*{grid-column:1}
+article.wrap>.toc{grid-column:2;grid-row:1/span 300;align-self:start;position:sticky;top:96px;margin-top:8px;max-height:calc(100vh - 120px);overflow:auto;font-size:15px}
+article.wrap>h1{font-size:clamp(40px,4vw,52px)}
+}
