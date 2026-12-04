@@ -7,7 +7,13 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 2. Investigar y contrastar con fuentes fiables. Lo que no se pueda verificar se marca o se quita. Fuentes enlazadas al final.
 3. Enseñar el borrador como vista privada (artifact) con el aspecto final.
 4. Iterar hasta que Mincho lo apruebe.
-5. NUNCA publicar (push a main de un post nuevo o de cambios en uno publicado) sin un OK explícito de Mincho ("publica"). Push a main = publicado en la web.
+5. Cuando Mincho aprueba el texto, dice qué hacer con él:
+   - "publica": el artículo va a articulos/<slug>/ y a posts.json, y se sube a main. Push a main = publicado en la web (y aviso automático en Telegram).
+   - "déjalo en borradores" (o "guárdalo"): el artículo va a borradores/<slug>/ y a borradores.json, y se sube a main. Esas rutas están excluidas en _config.yml, así que no aparecen en la web, ni en el feed, ni en Telegram. build.py genera BORRADORES.md con la lista de borradores pendientes.
+   - Para publicar un borrador más tarde ("publica el borrador X"): mover la carpeta de borradores/ a articulos/, pasar la entrada de borradores.json a posts.json con la fecha del día de publicación, ejecutar build.py y subir.
+6. NUNCA publicar (push a main de un post nuevo en articulos/ o de cambios en uno publicado) sin un OK explícito de Mincho ("publica"). Guardar en borradores también necesita su OK, pero no publica nada.
+7. Si Mincho pregunta qué borradores hay, leer BORRADORES.md.
+- Ojo: el repositorio es público, así que el código de los borradores se puede ver en GitHub, aunque no esté en la web.
 
 ## Rigor y revisión (obligatorio antes de enseñar el borrador)
 - No enseñar borradores a medias: revisar todo antes de presentarlo. No hay prisa; mejor tarde y correcto.
@@ -36,7 +42,7 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Nada de lenguaje esquemático ni con pinta de ficha: prosa natural, que no parezca escrito por un robot.
 - Títulos y subtítulos personales, aunque cueste algo de SEO. El <title> y la meta description pueden ser más descriptivos.
 - Nunca usar el guion largo; usar siempre el corto.
-- No contar en el texto de dónde se ha sacado un dato ("la ficha de la tienda dice", "según la guía de X", "Wikipedia atribuye"): el dato se escribe tal cual y la fuente va en la lista del final. Las fuentes de revistas o rankings de la época ("Game Machine lo situó...") sí pueden aparecer porque son parte de la historia.
+- Nada de referencias vagas o de "trastienda" como "la tienda", "la ficha", "la página": suenan a texto copiado de una ficha de producto y el lector no sabe de qué tienda se habla. Si un dato viene de una fuente concreta y conviene nombrarla, se nombra con claridad (una revista, una guía de trofeos, un ranking); si no aporta nada, se da el dato tal cual. Las fuentes siempre van también en la lista del final.
 - Extensión la que pida el tema; índice si es largo; tabla resumen cuando encaje.
 
 ## Imágenes

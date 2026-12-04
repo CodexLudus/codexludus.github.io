@@ -199,9 +199,21 @@ escribir("categorias/index.html", head("Categorías | Codex Ludus", "Los artícu
 </html>
 """)
 
-# Cabecera y pie comunes en cada artículo
-for p in posts:
-    f = ROOT / "articulos" / p["slug"] / "index.html"
+# Borradores: artículos terminados que aún no se publican. Viven en borradores/<slug>/ y
+# borradores.json, que _config.yml excluye de la web. Se listan en BORRADORES.md.
+bf = ROOT / "borradores.json"
+borradores = json.loads(bf.read_text(encoding="utf-8")) if bf.exists() else []
+for b in borradores:
+    for c in b["categories"]:
+        assert c in CATEGORIAS, f"Categoría desconocida en borrador: {c}"
+    assert not (ROOT / "articulos" / b["slug"]).exists(), f"El borrador {b['slug']} ya está publicado"
+lineas = ["# Borradores", "", "Artículos terminados que todavía no están publicados (generado por build.py, no editar a mano).", ""]
+lineas += [f"- **{b['title']}** (`{b['slug']}`), preparado el {fecha(b['date'])}" for b in borradores] or ["Ninguno."]
+escribir("BORRADORES.md", "\n".join(lineas) + "\n")
+
+# Cabecera y pie comunes en cada artículo (y en los borradores, para que la vista previa sea la final)
+for p, carpeta in [(x, "articulos") for x in posts] + [(x, "borradores") for x in borradores]:
+    f = ROOT / carpeta / p["slug"] / "index.html"
     s = f.read_text(encoding="utf-8")
     if 'type="application/rss+xml"' not in s:
         s = s.replace("</head>", FEED_LINK + "\n</head>", 1)
@@ -291,4 +303,4 @@ hoy = posts[0]["date"] if posts else ""
 mod = {f"/articulos/{p['slug']}/": p["date"] for p in posts}
 escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{mod.get(u, hoy)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-print(f"OK: {len(posts)} artículo(s)")
+print(f"OK: {len(posts)} artículo(s) publicados, {len(borradores)} borrador(es)")

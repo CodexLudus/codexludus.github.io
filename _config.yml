@@ -3,3 +3,6 @@ exclude:
   - build.py
   - posts.json
   - PENDIENTES.md
+  - borradores
+  - borradores.json
+  - BORRADORES.md
