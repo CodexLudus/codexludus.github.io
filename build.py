@@ -17,6 +17,13 @@ CATEGORIAS = {
     "Curiosidades": "Detalles poco conocidos, secretos, cameos y anécdotas contrastadas.",
 }
 PORTADA_MAX = 10
+# Suscripción: canal de Telegram (sin @) y enlace de alta por email de follow.it.
+# Si alguno está vacío, esa opción no aparece en /suscribirse/.
+TELEGRAM_CANAL = "codexludus"
+FOLLOWIT_URL = ""
+FEED_TITULO = "Codex Ludus"
+FEED_DESC = "Sagas, historias de desarrollo y curiosidades de los videojuegos, contrastadas y con sus fuentes."
+FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="Codex Ludus" href="/feed.xml">'
 
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -45,7 +52,8 @@ def head(title, desc, path, image="/assets/img/logo-canal.jpg", extra=""):
 <link rel="icon" href="/assets/img/logo-canal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">{extra}
+<link rel="stylesheet" href="/assets/css/style.css">
+{FEED_LINK}{extra}
 </head>
 <body>
 """
@@ -58,13 +66,14 @@ THEME_BTN = ('<button class="theme-toggle" type="button" aria-label="Cambiar mod
              '</button>')
 
 def header(actual):
-    items = [("Inicio", "/"), ("Artículos", "/articulos/"), ("Categorías", "/categorias/")]
-    links = "".join(f'<a href="{u}"{" aria-current=\"page\"" if actual == u else ""}>{t}</a>' for t, u in items)
+    items = [("Inicio", "/"), ("Artículos", "/articulos/"), ("Categorías", "/categorias/"), ("Suscríbete", "/suscribirse/")]
+    # En móvil se ocultan Inicio (ya lo hace el logo) e YouTube (está en el pie) para que el menú quepa en una línea
+    links = "".join(f'<a href="{u}"{" class=\"nav-pc\"" if u == "/" else ""}{" aria-current=\"page\"" if actual == u else ""}>{t}</a>' for t, u in items)
     return (f'<header class="site-head">{THEME_INIT}<div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a>'
-            f'<nav class="site-nav" aria-label="Menú principal">{links}<a href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a>{THEME_BTN}</nav></div></header>')
+            f'<nav class="site-nav" aria-label="Menú principal">{links}<a class="nav-pc" href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a>{THEME_BTN}</nav></div></header>')
 
 FOOTER = ('<footer class="site-foot"><div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
-          '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>'
+          '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="/suscribirse/">Suscríbete</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>'
           + '\n<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
           + '\n<script src="/assets/js/site.js" defer></script>')
 
@@ -194,14 +203,90 @@ escribir("categorias/index.html", head("Categorías | Codex Ludus", "Los artícu
 for p in posts:
     f = ROOT / "articulos" / p["slug"] / "index.html"
     s = f.read_text(encoding="utf-8")
+    if 'type="application/rss+xml"' not in s:
+        s = s.replace("</head>", FEED_LINK + "\n</head>", 1)
     s = re.sub(r'<header class="site-head">.*?</header>', lambda m: header("/articulos/"), s, count=1, flags=re.S)
     s = re.sub(r'<footer class="site-foot">.*?</footer>(\n<script (?:data-goatcounter=|src="/assets/js/site\.js")[^\n]*</script>)*', lambda m: FOOTER, s, count=1, flags=re.S)
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
     s = re.sub(r'<div class="meta">(.*?)(?:<span class="chips">.*?</span>)?</div>', lambda m: f'<div class="meta">{m.group(1)}<span class="chips">{cats}</span></div>', s, count=1, flags=re.S)
     f.write_text(s, encoding="utf-8")
 
+# Página de suscripción
+opciones = []
+if TELEGRAM_CANAL:
+    opciones.append(f"""<section class="sub-opt">
+<h2>Por Telegram</h2>
+<p>Cada vez que sale un artículo nuevo, el canal publica un aviso con el enlace. Es un canal de solo lectura: no hay conversaciones ni mensajes de nadie más, solo los artículos. Puedes silenciarlo o salir cuando quieras.</p>
+<p><a class="btn" href="https://t.me/{esc(TELEGRAM_CANAL)}">Unirme al canal de Telegram</a></p>
+</section>""")
+if FOLLOWIT_URL:
+    opciones.append(f"""<section class="sub-opt">
+<h2>Por correo electrónico</h2>
+<p>Te llega un correo con cada artículo nuevo, y en cada uno hay un enlace para darte de baja con un clic. El alta la gestiona follow.it, un servicio externo y gratuito que solo usa tu dirección para enviarte los avisos.</p>
+<p><a class="btn" href="{esc(FOLLOWIT_URL)}">Suscribirme por correo</a></p>
+</section>""")
+opciones.append("""<section class="sub-opt">
+<h2>Por RSS</h2>
+<p>Si usas un lector de noticias, añade esta dirección y los artículos nuevos aparecerán ahí solos, sin dar ningún dato:</p>
+<p class="feed-url"><code>https://codexludus.github.io/feed.xml</code> <button type="button" class="chip copy" data-copy="https://codexludus.github.io/feed.xml">Copiar</button></p>
+</section>""")
+escribir("suscribirse/index.html", head("Suscríbete | Codex Ludus", "Recibe un aviso cada vez que se publica un artículo nuevo en Codex Ludus: por Telegram, por correo o por RSS.", "/suscribirse/")
+    + header("/suscribirse/") + f"""
+<main><div class="wrap">
+<h1>Que no se te escape ningún artículo</h1>
+<p class="lede">No publicamos todos los días, así que lo más cómodo es que te avisemos nosotros. Elige la forma que prefieras: solo recibirás un aviso cuando haya un artículo nuevo, nada más.</p>
+{chr(10).join(opciones)}
+</div></main>
+{FOOTER}
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{{
+  const t=b.dataset.copy,ok=()=>{{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',2000);}};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{{}});
+}}));
+</script>
+</body>
+</html>
+""")
+
+# Feed RSS (lo leen follow.it, los lectores RSS y el aviso de Telegram)
+DIAS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+MESES_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+import datetime
+def rfc822(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{DIAS[d.weekday()]}, {d.day:02d} {MESES_EN[d.month - 1]} {d.year} 08:00:00 +0100"
+items = []
+for p in posts[:30]:
+    url = f"{SITE}/articulos/{p['slug']}/"
+    img = SITE + p["image"]
+    desc = f'<p><img src="{esc(img)}" alt=""></p><p>{esc(p["summary"])}</p>'
+    cats = "".join(f"<category>{esc(c)}</category>" for c in p["categories"])
+    items.append(f"""  <item>
+    <title>{esc(p["title"])}</title>
+    <link>{url}</link>
+    <guid isPermaLink="true">{url}</guid>
+    <pubDate>{rfc822(p["date"])}</pubDate>
+    {cats}
+    <description>{esc(desc)}</description>
+    <media:content url="{esc(img)}" medium="image"/>
+  </item>""")
+escribir("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>{esc(FEED_TITULO)}</title>
+  <link>{SITE}/</link>
+  <description>{esc(FEED_DESC)}</description>
+  <language>es-es</language>
+  <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+  <image><url>{SITE}/assets/img/logo-canal.jpg</url><title>{esc(FEED_TITULO)}</title><link>{SITE}/</link></image>
+  {"<lastBuildDate>" + rfc822(posts[0]["date"]) + "</lastBuildDate>" if posts else ""}
+{chr(10).join(items)}
+</channel>
+</rss>
+""")
+
 # Mapa del sitio
-urls = ["/", "/articulos/", "/categorias/"] + [f"/categorias/{slugify(c)}/" for c in CATEGORIAS] + [f"/articulos/{p['slug']}/" for p in posts]
+urls = ["/", "/articulos/", "/categorias/", "/suscribirse/"] + [f"/categorias/{slugify(c)}/" for c in CATEGORIAS] + [f"/articulos/{p['slug']}/" for p in posts]
 hoy = posts[0]["date"] if posts else ""
 mod = {f"/articulos/{p['slug']}/": p["date"] for p in posts}
 escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

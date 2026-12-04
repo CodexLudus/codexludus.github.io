@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>Codex Ludus</title>
+  <link>https://codexludus.github.io/</link>
+  <description>Sagas, historias de desarrollo y curiosidades de los videojuegos, contrastadas y con sus fuentes.</description>
+  <language>es-es</language>
+  <atom:link href="https://codexludus.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <image><url>https://codexludus.github.io/assets/img/logo-canal.jpg</url><title>Codex Ludus</title><link>https://codexludus.github.io/</link></image>
+  <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0100</lastBuildDate>
+  <item>
+    <title>Recuerdos, fantasmas y viajes en el tiempo: la historia de Don&#x27;t Nod</title>
+    <link>https://codexludus.github.io/articulos/estudio-dont-nod/</link>
+    <guid isPermaLink="true">https://codexludus.github.io/articulos/estudio-dont-nod/</guid>
+    <pubDate>Thu, 03 Dec 2026 08:00:00 +0100</pubDate>
+    <category>Historia y desarrollo</category>
+    <description>&lt;p&gt;&lt;img src=&quot;https://codexludus.github.io/assets/img/steam-319630-header.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;El estudio francés de Remember Me, Life is Strange y Vampyr contado juego a juego: de qué va cada uno, cómo se juega, sus trofeos y la crisis que atraviesa hoy.&lt;/p&gt;</description>
+    <media:content url="https://codexludus.github.io/assets/img/steam-319630-header.jpg" medium="image"/>
+  </item>
+  <item>
+    <title>Treinta años viajando entre estrellas: así es la saga Star Ocean</title>
+    <link>https://codexludus.github.io/articulos/saga-star-ocean/</link>
+    <guid isPermaLink="true">https://codexludus.github.io/articulos/saga-star-ocean/</guid>
+    <pubDate>Wed, 02 Dec 2026 08:00:00 +0100</pubDate>
+    <category>Sagas</category>
+    <description>&lt;p&gt;&lt;img src=&quot;https://codexludus.github.io/assets/img/steam-2238900-header.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;Todos los juegos de la saga de tri-Ace contados uno a uno: de qué va cada uno, cómo se juega, dónde jugarlo hoy y qué te espera si vas a por el platino.&lt;/p&gt;</description>
+    <media:content url="https://codexludus.github.io/assets/img/steam-2238900-header.jpg" medium="image"/>
+  </item>
+</channel>
+</rss>

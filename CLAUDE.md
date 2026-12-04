@@ -51,3 +51,9 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 
 ## Mejoras pendientes
 - Las ideas para la web que se hablan y no se implementan en el momento se apuntan en PENDIENTES.md (excluido de la web en _config.yml). Al implementarlas y publicarlas, se quitan de la lista.
+
+## Suscripción y avisos
+- Página /suscribirse/ (enlace "Suscríbete" en el menú y el pie), generada por build.py. Opciones: Telegram (TELEGRAM_CANAL), correo con follow.it (FOLLOWIT_URL; si está vacío no aparece) y RSS.
+- build.py genera feed.xml (RSS con los 30 últimos artículos). follow.it y los lectores RSS lo leen solos.
+- Aviso en Telegram automático: .github/workflows/telegram.yml se lanza cuando GitHub Pages termina de publicar y ejecuta .github/scripts/aviso_telegram.py, que publica en el canal cada artículo de posts.json que no esté en .github/telegram-enviados.txt. El token del bot está en el secreto TELEGRAM_BOT_TOKEN (nunca en el repositorio ni en el chat).
+- Corregir un artículo ya publicado no genera aviso nuevo (el slug ya está en telegram-enviados.txt).
