@@ -14,3 +14,8 @@ url: assets/img/ps-tteot-shot2.jpg https://image.api.playstation.com/cdn/EP0082/
 url: assets/img/ps-iaf-cover.png https://image.api.playstation.com/cdn/EP0082/CUSA03219_00/MZTKBrX6Mumddwr0thF3ksos9M9GtHur.png
 url: assets/img/ps-iaf-shot1.jpg https://image.api.playstation.com/cdn/EP0082/CUSA03219_00/FREE_CONTENTJDBbvsmRF66TaPXEy0ah/PREVIEW_SCREENSHOT1_492569.jpg
 url: assets/img/ps-iaf-shot2.jpg https://image.api.playstation.com/cdn/EP0082/CUSA03219_00/FREE_CONTENTtnjavzCfkLo7ETISdJyE/PREVIEW_SCREENSHOT2_492569.jpg
+url: assets/img/ps-ssk1-cover.jpg https://image.api.playstation.com/cdn/EP8908/CUSA09121_00/R4cY9W90YsNDchU83BI4fexUaaD8eS7c.jpg
+url: assets/img/ps-ssk1-shot1.jpg https://image.api.playstation.com/cdn/EP8908/CUSA09121_00/FREE_CONTENT35dETbS1il4lcYjrONX6/SUPERSIDEKICK_01.jpg
+url: assets/img/ms-ssk2-art.jpg https://store-images.s-microsoft.com/image/apps.45870.66404106746344366.43a1d135-e010-4d5b-b300-35a10de1efee.db9960da-ed75-4508-b78b-08a64da853d7?q=90&w=1280&h=720
+url: assets/img/ms-ssk3-art.jpg https://store-images.s-microsoft.com/image/apps.51243.70552069911499275.b746c19f-d767-4f59-9317-fbc9a70ac951.daa3d62e-3c91-46e6-bd30-a04cbc43b7fc?q=90&w=1280&h=720
+url: assets/img/ms-u11-art.jpg https://store-images.s-microsoft.com/image/apps.50170.65444627914338955.42a56873-bd4d-4d5c-9e99-9f234c40c998.4edfe0ba-936a-48ff-9fc6-e4cf6efa5d80?q=90&w=1280&h=720
