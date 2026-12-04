@@ -36,6 +36,7 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Nada de lenguaje esquemático ni con pinta de ficha: prosa natural, que no parezca escrito por un robot.
 - Títulos y subtítulos personales, aunque cueste algo de SEO. El <title> y la meta description pueden ser más descriptivos.
 - Nunca usar el guion largo; usar siempre el corto.
+- No contar en el texto de dónde se ha sacado un dato ("la ficha de la tienda dice", "según la guía de X", "Wikipedia atribuye"): el dato se escribe tal cual y la fuente va en la lista del final. Las fuentes de revistas o rankings de la época ("Game Machine lo situó...") sí pueden aparecer porque son parte de la historia.
 - Extensión la que pida el tema; índice si es largo; tabla resumen cuando encaje.
 
 ## Imágenes
