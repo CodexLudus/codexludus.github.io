@@ -40,6 +40,9 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);verti
 th{font-weight:600}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 blockquote{margin:24px 0;padding-left:18px;border-left:2px solid var(--rule);color:var(--soft)}
+.share{border-top:1px solid var(--rule);margin-top:48px;padding-top:20px}
+.share h2{font-size:18px;margin:0}
+.share + .sources{margin-top:28px}
 .sources{border-top:1px solid var(--rule);margin-top:48px;padding-top:20px;font:400 15px/1.55 "Inter Tight",system-ui,sans-serif}
 .sources h2{font-size:18px;margin:0 0 8px}
 .sources ol{padding-left:1.2em;margin:0}

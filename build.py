@@ -77,6 +77,27 @@ FOOTER = ('<footer class="site-foot"><div class="wrap"><span>Codex Ludus. La mem
           + '\n<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
           + '\n<script src="/assets/js/site.js" defer></script>')
 
+def compartir(p):
+    """Bloque de compartir de cada artículo. Son enlaces normales de cada red (sin scripts
+    de terceros ni API): abren la red con el título y el enlace ya escritos y quien comparte
+    solo tiene que publicar. Formatos según la documentación oficial de cada red."""
+    from urllib.parse import quote
+    url = f"{SITE}/articulos/{p['slug']}/"
+    t, u, tu = quote(p["title"]), quote(url, safe=""), quote(f'{p["title"]} {url}')
+    redes = [
+        ("X", f"https://x.com/intent/tweet?text={t}&url={u}"),
+        ("Bluesky", f"https://bsky.app/intent/compose?text={tu}"),
+        ("Threads", f"https://www.threads.com/intent/post?text={t}&url={u}"),
+        ("WhatsApp", f"https://wa.me/?text={tu}"),
+        ("Telegram", f"https://t.me/share/url?url={u}&text={t}"),
+    ]
+    enlaces = "".join(f'<a class="chip" href="{esc(h)}" target="_blank" rel="noopener">{n}</a>' for n, h in redes)
+    return (f'<section class="share" aria-label="Compartir este artículo"><h2>¿Te ha gustado? Compártelo</h2>'
+            f'<div class="chips">{enlaces}'
+            f'<button type="button" class="chip copy" data-copy="{esc(url)}">Copiar enlace</button>'
+            f'<button type="button" class="chip share-native" data-title="{esc(p["title"])}" data-url="{esc(url)}" hidden>Más opciones</button>'
+            f'</div></section>')
+
 def tarjeta(p):
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
     return (f'<li><div><h2><a href="/articulos/{p["slug"]}/">{esc(p["title"])}</a></h2><p>{esc(p["summary"])}</p>'
@@ -221,6 +242,12 @@ for p, carpeta in [(x, "articulos") for x in posts] + [(x, "borradores") for x i
     s = re.sub(r'<footer class="site-foot">.*?</footer>(\n<script (?:data-goatcounter=|src="/assets/js/site\.js")[^\n]*</script>)*', lambda m: FOOTER, s, count=1, flags=re.S)
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
     s = re.sub(r'<div class="meta">(.*?)(?:<span class="chips">.*?</span>)?</div>', lambda m: f'<div class="meta">{m.group(1)}<span class="chips">{cats}</span></div>', s, count=1, flags=re.S)
+    # Bloque de compartir: al terminar el texto, antes de las fuentes (o de los comentarios si no hay fuentes)
+    s = re.sub(r'<section class="share".*?</section>\n?', '', s, flags=re.S)
+    for ancla in ('<section class="sources"', '<section class="comments"', '</article>'):
+        if ancla in s:
+            s = s.replace(ancla, compartir(p) + "\n" + ancla, 1)
+            break
     f.write_text(s, encoding="utf-8")
 
 # Página de suscripción

@@ -59,4 +59,22 @@
   }
   window.addEventListener('scroll', revisar, { passive: true });
   revisar();
+
+  // Compartir (artículos): copiar enlace y menú de compartir del sistema si el navegador lo tiene
+  document.querySelectorAll('.share .copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.dataset.copy, txt = b.textContent;
+      function ok() { b.textContent = 'Enlace copiado'; setTimeout(function () { b.textContent = txt; }, 2000); }
+      if (navigator.clipboard) { navigator.clipboard.writeText(t).then(ok, function () { prompt('Copia el enlace:', t); }); }
+      else { prompt('Copia el enlace:', t); }
+    });
+  });
+  if (navigator.share) {
+    document.querySelectorAll('.share-native').forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        navigator.share({ title: b.dataset.title, url: b.dataset.url }).catch(function () {});
+      });
+    });
+  }
 })();
