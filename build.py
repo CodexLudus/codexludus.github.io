@@ -242,9 +242,15 @@ for p, carpeta in [(x, "articulos") for x in posts] + [(x, "borradores") for x i
     s = re.sub(r'<footer class="site-foot">.*?</footer>(\n<script (?:data-goatcounter=|src="/assets/js/site\.js")[^\n]*</script>)*', lambda m: FOOTER, s, count=1, flags=re.S)
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
     s = re.sub(r'<div class="meta">(.*?)(?:<span class="chips">.*?</span>)?</div>', lambda m: f'<div class="meta">{m.group(1)}<span class="chips">{cats}</span></div>', s, count=1, flags=re.S)
-    # Bloque de compartir: al terminar el texto, antes de las fuentes (o de los comentarios si no hay fuentes)
+    # Orden fijo al final de cada artículo: texto, compartir, comentarios y, al final, las fuentes
+    # (la mayoría no baja hasta el final, así que la interacción va antes de la lista de fuentes)
+    m = re.search(r'<section class="comments".*?</section>\n?', s, flags=re.S)
+    if m and '<section class="sources"' in s and s.index('<section class="sources"') < m.start():
+        com = m.group(0).rstrip("\n") + "\n"
+        s = s[:m.start()] + s[m.end():]
+        s = s.replace('<section class="sources"', com + '<section class="sources"', 1)
     s = re.sub(r'<section class="share".*?</section>\n?', '', s, flags=re.S)
-    for ancla in ('<section class="sources"', '<section class="comments"', '</article>'):
+    for ancla in ('<section class="comments"', '<section class="sources"', '</article>'):
         if ancla in s:
             s = s.replace(ancla, compartir(p) + "\n" + ancla, 1)
             break

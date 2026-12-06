@@ -54,7 +54,7 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Posts en articulos/<slug>/index.html usando assets/css/style.css.
 - Cada post se registra en posts.json (slug, title, summary, date, image, categories, tags, keywords).
 - Categorías definidas en build.py (CATEGORIAS); se pueden añadir nuevas cuando haga falta. Claude elige la categoría de cada post.
-- build.py añade a cada artículo el bloque "¿Te ha gustado? Compártelo" (X, Bluesky, Threads, WhatsApp, Telegram, copiar enlace y, si el navegador lo permite, el menú de compartir del sistema), antes de las fuentes. Son enlaces de compartir oficiales de cada red, sin scripts de terceros ni API. Mincho lo usa para publicar cada artículo nuevo en sus redes.
+- build.py añade a cada artículo el bloque "¿Te ha gustado? Compártelo" (X, Bluesky, Threads, WhatsApp, Telegram, copiar enlace y, si el navegador lo permite, el menú de compartir del sistema), y deja el final de cada artículo siempre en este orden: texto, compartir, comentarios ("¿Y tú qué opinas?") y por último las fuentes, porque la mayoría de lectores no baja hasta el final. Al escribir un artículo nuevo, poner los comentarios antes de las fuentes. Son enlaces de compartir oficiales de cada red, sin scripts de terceros ni API. Mincho lo usa para publicar cada artículo nuevo en sus redes.
 - Tras añadir o cambiar un post, ejecutar `python3 build.py`: regenera portada, archivo con buscador (/articulos/), categorías, menú y pie comunes de cada artículo, y sitemap.xml.
 
 ## Mejoras pendientes
