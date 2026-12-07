@@ -31,6 +31,8 @@ p{margin:0 0 1.1em}
 figure{margin:32px 0}
 figure img{border-radius:6px;width:100%}
 figcaption{font:400 14px/1.45 "Inter Tight",system-ui,sans-serif;color:var(--soft);margin-top:8px}
+figure.fig-narrow{max-width:380px;margin-inline:auto}
+figure.fig-svg svg{width:100%;height:auto;display:block;color:var(--ink)}
 .toc{background:var(--tint);border-radius:8px;padding:16px 20px;margin:28px 0;font:400 16px/1.6 "Inter Tight",system-ui,sans-serif}
 .toc strong{display:block;margin-bottom:4px}
 .toc ol{margin:0;padding-left:1.2em}

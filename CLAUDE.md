@@ -46,9 +46,13 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Extensión la que pida el tema; índice si es largo; tabla resumen cuando encaje.
 
 ## Imágenes
-- Solo material promocional oficial de tiendas (Steam, PlayStation Store, Nintendo, Microsoft), citando la fuente en el pie. Nada de fan art ni imágenes de otras webs.
+- Material promocional oficial de tiendas (Steam, PlayStation Store, Nintendo, Microsoft), citando la fuente en el pie.
+- También fotos de Wikimedia Commons con licencia libre (dominio público, CC BY o CC BY-SA), con autor, licencia y enlace a la ficha de Commons en el pie y en las fuentes. Sirven para edificios, consolas, objetos y lugares; nunca retratos de personas reales.
+- Ilustraciones propias en SVG dentro del HTML (esquemas, diagramas), con el pie "Ilustración de Codex Ludus".
+- Nada de fan art ni imágenes sacadas de otras webs.
+- Imágenes verticales o pequeñas: figure con class="fig-narrow". Ilustraciones SVG: figure con class="fig-svg".
 - Steam: referenciar assets/img/steam-APPID-header.jpg o steam-APPID-shotN.jpg en el HTML; el flujo .github/workflows/imagenes.yml las descarga.
-- Otras tiendas oficiales: añadir "url: assets/img/NOMBRE URL" a .github/image-requests.txt.
+- Otras tiendas oficiales y Wikimedia Commons: añadir "url: assets/img/NOMBRE URL" a .github/image-requests.txt (dominios admitidos en OFICIALES de .github/scripts/fetch_images.py).
 
 ## Estructura
 - Posts en articulos/<slug>/index.html usando assets/css/style.css.

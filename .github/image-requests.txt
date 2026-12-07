@@ -19,3 +19,16 @@ url: assets/img/ps-ssk1-shot1.jpg https://image.api.playstation.com/cdn/EP8908/C
 url: assets/img/ms-ssk2-art.jpg https://store-images.s-microsoft.com/image/apps.45870.66404106746344366.43a1d135-e010-4d5b-b300-35a10de1efee.db9960da-ed75-4508-b78b-08a64da853d7?q=90&w=1280&h=720
 url: assets/img/ms-ssk3-art.jpg https://store-images.s-microsoft.com/image/apps.51243.70552069911499275.b746c19f-d767-4f59-9317-fbc9a70ac951.daa3d62e-3c91-46e6-bd30-a04cbc43b7fc?q=90&w=1280&h=720
 url: assets/img/ms-u11-art.jpg https://store-images.s-microsoft.com/image/apps.50170.65444627914338955.42a56873-bd4d-4d5c-9e99-9f234c40c998.4edfe0ba-936a-48ff-9fc6-e4cf6efa5d80?q=90&w=1280&h=720
+url: assets/img/ns-aa-donkeykong.jpg https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_ArcadeArchivesDonkeyKong_image1280w.jpg
+url: assets/img/ns-aa-dkjr.jpg https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_ArcadeArchivesDonkeyKongJr_image1280w.jpg
+url: assets/img/ns-aa-donkeykong-juego.jpg https://img-eshop.cdn.nintendo.net/i/1d759150a4e2e9f294fec4f0bbe8e7d6fec0378180a1d5d13ccfdec88fc13422.jpg?w=1000
+url: assets/img/ns-aa-mariobros-arte.jpg https://img-eshop.cdn.nintendo.net/i/fac89145e13b215caa74ec4fa275d1e97dc44d59e2a97dd1e911ad21148b09a8.jpg?w=1000
+url: assets/img/cm-sede-1933.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Nintendo_former_headquarter_Kyoto.jpg/500px-Nintendo_former_headquarter_Kyoto.jpg
+url: assets/img/cm-centro-kioto.jpg https://upload.wikimedia.org/wikipedia/commons/a/a7/Nintendo_Kyoto_Research_Center_%28Former_headquarters%29_-_panoramio.jpg
+url: assets/img/cm-game-watch-ball.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Festival_du_Jeu_Vid%C3%A9o_-_2010-09-11_-_Game_%26_Watch_1.jpg/1280px-Festival_du_Jeu_Vid%C3%A9o_-_2010-09-11_-_Game_%26_Watch_1.jpg
+url: assets/img/cm-gw-donkeykong.png https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Nintendo_Donkey_Kong_Game_and_Watch2.png/960px-Nintendo_Donkey_Kong_Game_and_Watch2.png
+url: assets/img/cm-game-boy.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Game-Boy-FL.jpg/500px-Game-Boy-FL.jpg
+url: assets/img/cm-virtual-boy.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Virtual-Boy-Set.jpg/500px-Virtual-Boy-Set.jpg
+url: assets/img/cm-game-boy-pocket.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Game-Boy-Pocket-FL.jpg/500px-Game-Boy-Pocket-FL.jpg
+url: assets/img/cm-wonderswan.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/WonderSwan-Black-Left.jpg/1280px-WonderSwan-Black-Left.jpg
+url: assets/img/cm-museo-nintendo.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Nintendo_Museum_Entrance.jpg/1280px-Nintendo_Museum_Entrance.jpg
