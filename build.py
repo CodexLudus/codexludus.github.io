@@ -15,6 +15,8 @@ CATEGORIAS = {
     "Sagas": "Guías completas de sagas: todos sus juegos, cómo se juegan, dónde jugarlos hoy y qué esperar de sus trofeos.",
     "Historia y desarrollo": "Cómo se hicieron los juegos, los estudios que los crearon y las consolas que marcaron cada época.",
     "Curiosidades": "Detalles poco conocidos, secretos, cameos y anécdotas contrastadas.",
+    "Entrevistas": "Conversaciones con quienes hacen los juegos: estudios y desarrolladores cuentan su trabajo con sus propias palabras.",
+    "Análisis": "Nuestra opinión sobre juegos que hemos jugado hasta el final. Si la clave nos la ha cedido el estudio, lo decimos desde el principio.",
 }
 PORTADA_MAX = 10
 # Suscripción: canal de Telegram (sin @) y enlace de alta por email de follow.it.

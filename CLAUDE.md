@@ -61,6 +61,12 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - build.py añade a cada artículo el bloque "¿Te ha gustado? Compártelo" (X, Bluesky, Threads, WhatsApp, Telegram, copiar enlace y, si el navegador lo permite, el menú de compartir del sistema), y deja el final de cada artículo siempre en este orden: texto, compartir, comentarios ("¿Y tú qué opinas?") y por último las fuentes, porque la mayoría de lectores no baja hasta el final. Al escribir un artículo nuevo, poner los comentarios antes de las fuentes. Son enlaces de compartir oficiales de cada red, sin scripts de terceros ni API. Mincho lo usa para publicar cada artículo nuevo en sus redes.
 - Tras añadir o cambiar un post, ejecutar `python3 build.py`: regenera portada, archivo con buscador (/articulos/), categorías, menú y pie comunes de cada artículo, y sitemap.xml.
 
+## Entrevistas y análisis
+- Son artículos como los demás: no tienen sección propia en la web, solo sus categorías ("Entrevistas" y "Análisis") para poder filtrarlos.
+- Salen de los juegos que los desarrolladores ceden al canal de YouTube. La entrevista se publica el día siguiente al short del juego.
+- Un análisis NUNCA se publica antes que el short del canal sobre ese juego. Antes de publicar un análisis, comprobar que el short ya ha salido; si no, se deja en borradores.
+- Si la clave del juego la ha cedido el estudio, el análisis lo dice claramente al principio, y la opinión no depende de ello.
+
 ## Mejoras pendientes
 - Las ideas para la web que se hablan y no se implementan en el momento se apuntan en PENDIENTES.md (excluido de la web en _config.yml). Al implementarlas y publicarlas, se quitan de la lista.
 
