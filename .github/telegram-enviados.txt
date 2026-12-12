@@ -3,3 +3,4 @@ estudio-dont-nod
 saga-super-sidekicks
 gunpei-yokoi
 saga-fear
+estudio-team-cherry
