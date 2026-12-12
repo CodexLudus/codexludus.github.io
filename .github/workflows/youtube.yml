@@ -26,6 +26,7 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           if [ -f .github/youtube-enviados.txt ]; then
             git add .github/youtube-enviados.txt
+            if [ -f .github/youtube-registro.tsv ]; then git add .github/youtube-registro.tsv; fi
             git commit -m "Avisos de vídeos de YouTube enviados" || echo "nada nuevo"
             git pull --rebase && git push
           fi

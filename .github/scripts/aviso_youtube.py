@@ -15,6 +15,7 @@ CANAL_YOUTUBE = "UC_ucVUl0HPjRj8sdE-w-9vg"  # @codexludus
 FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CANAL_YOUTUBE}"
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ENVIADOS = ROOT / ".github" / "youtube-enviados.txt"
+REGISTRO = ROOT / ".github" / "youtube-registro.tsv"  # fecha, id, título y enlace de cada vídeo avisado
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 
@@ -85,5 +86,7 @@ for v in nuevos:
         telegram("sendMessage", {"chat_id": "@" + canal, "text": texto, "parse_mode": "HTML"})
     with ENVIADOS.open("a", encoding="utf-8") as f:
         f.write(v["id"] + "\n")
+    with REGISTRO.open("a", encoding="utf-8") as f:
+        f.write("\t".join([v["fecha"], v["id"], v["titulo"].replace("\t", " "), v["url"]]) + "\n")
     print(f"Avisado: {v['id']} {v['titulo']}")
     time.sleep(3)
