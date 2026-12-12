@@ -7,7 +7,16 @@
   <language>es-es</language>
   <atom:link href="https://codexludus.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://codexludus.github.io/assets/img/logo-canal.jpg</url><title>Codex Ludus</title><link>https://codexludus.github.io/</link></image>
-  <lastBuildDate>Tue, 08 Dec 2026 08:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 08:00:00 +0100</lastBuildDate>
+  <item>
+    <title>De un caballero hambriento a un mar de pena: la historia de Team Cherry</title>
+    <link>https://codexludus.github.io/articulos/estudio-team-cherry/</link>
+    <guid isPermaLink="true">https://codexludus.github.io/articulos/estudio-team-cherry/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0100</pubDate>
+    <category>Historia y desarrollo</category>
+    <description>&lt;p&gt;&lt;img src=&quot;https://codexludus.github.io/assets/img/steam-1030300-header.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;El pequeño estudio australiano de Hollow Knight y Silksong contado juego a juego, con sus trofeos y con Sea of Sorrow, la expansión gratuita que salió el 11 de diciembre de 2026.&lt;/p&gt;</description>
+    <media:content url="https://codexludus.github.io/assets/img/steam-1030300-header.jpg" medium="image"/>
+  </item>
   <item>
     <title>Una niña al fondo del pasillo y el tiempo a cámara lenta: así es la saga F.E.A.R.</title>
     <link>https://codexludus.github.io/articulos/saga-fear/</link>
