@@ -12,6 +12,7 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
    - "déjalo en borradores" (o "guárdalo"): el artículo va a borradores/<slug>/ y a borradores.json, y se sube a main. Esas rutas están excluidas en _config.yml, así que no aparecen en la web, ni en el feed, ni en Telegram. build.py genera BORRADORES.md con la lista de borradores pendientes.
    - Para publicar un borrador más tarde ("publica el borrador X"): mover la carpeta de borradores/ a articulos/, pasar la entrada de borradores.json a posts.json con la fecha del día de publicación, ejecutar build.py y subir.
 6. NUNCA publicar (push a main de un post nuevo en articulos/ o de cambios en uno publicado) sin un OK explícito de Mincho ("publica"). Guardar en borradores también necesita su OK, pero no publica nada.
+   - Esto vale para CUALQUIER cambio que se suba a main, no solo artículos: categorías, diseño, build.py, CLAUDE.md, flujos de GitHub... Que Mincho diga "hay que hacer esto" no es permiso para subirlo: se prepara en local, se le enseña y solo se sube cuando dice explícitamente "publícalo" o "súbelo".
 7. Si Mincho pregunta qué borradores hay, leer BORRADORES.md.
 - Ojo: el repositorio es público, así que el código de los borradores se puede ver en GitHub, aunque no esté en la web.
 
