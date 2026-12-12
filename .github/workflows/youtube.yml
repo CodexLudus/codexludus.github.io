@@ -1,0 +1,31 @@
+name: Aviso en Telegram de vídeos de YouTube
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Avisar de vídeos nuevos
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 .github/scripts/aviso_youtube.py
+      - name: Apuntar los avisados
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if [ -f .github/youtube-enviados.txt ]; then
+            git add .github/youtube-enviados.txt
+            git commit -m "Avisos de vídeos de YouTube enviados" || echo "nada nuevo"
+            git pull --rebase && git push
+          fi
