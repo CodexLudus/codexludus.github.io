@@ -74,7 +74,14 @@ def header(actual):
     return (f'<header class="site-head">{THEME_INIT}<div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a>'
             f'<nav class="site-nav" aria-label="Menú principal">{links}<a class="nav-pc" href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a>{THEME_BTN}</nav></div></header>')
 
-FOOTER = ('<footer class="site-foot"><div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
+# Pie animado: carril con un personaje de píxeles al que le pasan cosas al azar, y debajo el total
+# de visitas de GoatCounter (/counter/TOTAL.json, opción "allow using the visitor counter" activada
+# en la cuenta). Lo pinta assets/js/site.js; si no llega el número, el carril sale igual sin marcador.
+ARCADE = ('<div class="arcade" hidden><div class="wrap"><div class="arcade-lane" aria-hidden="true"></div>'
+          '<p class="arcade-score" hidden><span class="arcade-label" aria-hidden="true"></span>'
+          '<span class="arcade-digits" aria-hidden="true"></span><span class="arcade-sr"></span></p></div></div>')
+
+FOOTER = ('<footer class="site-foot">' + ARCADE + '<div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
           '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="/suscribirse/">Suscríbete</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>'
           + '\n<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
           + '\n<script src="/assets/js/site.js" defer></script>')

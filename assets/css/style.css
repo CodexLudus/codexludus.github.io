@@ -138,3 +138,20 @@ article.wrap>h1{font-size:clamp(40px,4vw,52px)}
 .feed-url{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .feed-url code{font:400 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;word-break:break-all}
 @media(max-width:600px){.site-nav .nav-pc{display:none}.feed-url code{font-size:13px}}
+/* Pie animado y contador de visitas: píxeles nítidos, el personaje en el color de acento, el resto en tinta y gris */
+.arcade{border-bottom:1px solid var(--rule)}
+.site-foot .arcade .wrap{display:block;padding-block:14px 20px}
+.arcade-lane{position:relative;height:84px;border-bottom:3px dotted var(--rule);overflow-x:clip;overflow-y:visible}
+.arcade-sprite{position:absolute;left:0;bottom:2px;display:block;transform-origin:50% 50%;will-change:transform}
+.arcade-runner{color:var(--accent);z-index:2}
+.arcade-coin{color:var(--ink)}
+.arcade-enemy{color:var(--soft)}
+.arcade-pop{color:var(--accent);z-index:3}
+.arcade-px{position:absolute;left:0;bottom:2px;width:3px;height:3px;background:currentColor}
+.arcade-chispa{color:var(--accent)}
+.arcade-polvo{color:var(--soft)}
+.arcade-score{display:flex;align-items:flex-end;gap:16px;margin:14px 0 0;color:var(--ink)}
+.arcade-score[hidden]{display:none}
+.arcade-label{color:var(--soft);padding-bottom:1px}
+.arcade-score svg{display:block}
+.arcade-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
