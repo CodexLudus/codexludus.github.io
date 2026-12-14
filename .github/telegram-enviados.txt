@@ -4,3 +4,4 @@ saga-super-sidekicks
 gunpei-yokoi
 saga-fear
 estudio-team-cherry
+saga-ridge-racer
