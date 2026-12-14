@@ -182,7 +182,7 @@
     if (quieto) { poner(R.el, 0, 0); arrancarMarcador(); return; }
 
     var GRAV = 640;
-    var yo = { x: 0, y: 0, vy: 0, dir: 1, base: 70, sprint: 0, parado: 0, girar: false, giro: 0, rot: 0, t: 0, f: 0, polvo: 0, parpadeo: 0 };
+    var yo = { vx: 0, x: 0, y: 0, vy: 0, dir: 1, base: 70, sprint: 0, parado: 0, girar: false, giro: 0, rot: 0, t: 0, f: 0, polvo: 0, parpadeo: 0 };
     var cosas = [];
     var prox = azar(1, 2.5);
 
@@ -223,8 +223,9 @@
       voltereta: function () { saltar(280, true); },
       sprint: function () { if (!yo.parado) yo.sprint = azar(1.2, 2.2); },
       pausa: function () { if (yo.y === 0) { yo.parado = azar(1, 2.2); yo.girar = Math.random() < 0.5; } },
+      // Moneda y bicho nunca coinciden: mientras haya uno en el carril no sale el otro
       moneda: function () {
-        if (hay('moneda')) return false;
+        if (hay('moneda') || hay('bicho')) return false;
         var ancho = carril.clientWidth, F = figura(S.moneda, 3, 'arcade-coin');
         var x = Math.max(8, Math.min(ancho - 24, yo.x + yo.dir * azar(90, 170)));
         cosas.push({ tipo: 'moneda', el: F.el, F: F, x: x, y: 34, t: 0,
@@ -245,7 +246,7 @@
           } });
       },
       bicho: function () {
-        if (hay('bicho')) return false;
+        if (hay('moneda') || hay('bicho')) return false;
         var ancho = carril.clientWidth, F = figura(S.bicho, 3, 'arcade-enemy');
         var desde = yo.dir === 1 ? ancho : -24;
         cosas.push({ tipo: 'bicho', el: F.el, F: F, x: desde, y: 0, vx: yo.dir === 1 ? -32 : 32, t: 0, aplastado: 0,
@@ -259,9 +260,13 @@
             }
             this.x += this.vx * dt;
             this.F.f(Math.floor(this.t / 0.25) % 2);
-            var dx = (this.x + 12) - (yo.x + 12);
-            // Lo ve venir y salta; si cae encima, lo aplasta y rebota
-            if (Math.sign(dx) === yo.dir && Math.abs(dx) < 52 && yo.y === 0) saltar(Math.random() < 0.3 ? 280 : 240, Math.random() < 0.2);
+            var dx = (this.x + 12) - (yo.x + 12), rel = this.vx - yo.vx;
+            // Si se acercan (venga por delante o por detrás, corra o esté parado), salta a tiempo;
+            // si cae encima, lo aplasta y rebota
+            if (dx * rel < 0 && Math.abs(dx) < 28 + Math.abs(rel) * 0.25 && yo.y === 0) {
+              if (!this.elegido) this.elegido = Math.random() < 0.3 ? 280 : 240;
+              saltar(this.elegido, this.elegido === 280 && Math.random() < 0.5);
+            }
             if (yo.vy < 0 && Math.abs(dx) < 18 && yo.y < 16 && yo.y > 0) {
               this.aplastado = 0.5; yo.vy = 220; yo.y = 16;
               texto('+1', this.x + 4, 22);
@@ -300,13 +305,15 @@
       prox -= dt;
       if (prox <= 0) { sorteo(); prox = azar(1.2, 3.4); }
       // Movimiento horizontal
+      yo.vx = 0;
       if (yo.parado > 0) {
         yo.parado -= dt;
         if (yo.parado <= 0 && yo.girar) yo.dir *= -1;
       } else {
         var v = yo.sprint > 0 ? 165 : yo.base;
         if (yo.sprint > 0) yo.sprint -= dt;
-        yo.x += yo.dir * v * dt;
+        yo.vx = yo.dir * v;
+        yo.x += yo.vx * dt;
         if (yo.x > ancho) { yo.x = ancho; yo.dir = -1; }
         if (yo.x < 0) { yo.x = 0; yo.dir = 1; }
       }
