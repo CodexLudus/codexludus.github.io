@@ -7,7 +7,16 @@
   <language>es-es</language>
   <atom:link href="https://codexludus.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://codexludus.github.io/assets/img/logo-canal.jpg</url><title>Codex Ludus</title><link>https://codexludus.github.io/</link></image>
-  <lastBuildDate>Sat, 12 Dec 2026 08:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0100</lastBuildDate>
+  <item>
+    <title>El rey del derrape que estrenaba consolas: así es la saga Ridge Racer</title>
+    <link>https://codexludus.github.io/articulos/saga-ridge-racer/</link>
+    <guid isPermaLink="true">https://codexludus.github.io/articulos/saga-ridge-racer/</guid>
+    <pubDate>Mon, 14 Dec 2026 08:00:00 +0100</pubDate>
+    <category>Sagas</category>
+    <description>&lt;p&gt;&lt;img src=&quot;https://codexludus.github.io/assets/img/ps-rr1-key.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;La saga de carreras de Namco contada juego a juego, de la recreativa de 1993 a las reediciones de 2026: cómo nació, qué aportó cada entrega, sus trofeos y logros y dónde jugarla hoy.&lt;/p&gt;</description>
+    <media:content url="https://codexludus.github.io/assets/img/ps-rr1-key.jpg" medium="image"/>
+  </item>
   <item>
     <title>De un caballero hambriento a un mar de pena: la historia de Team Cherry</title>
     <link>https://codexludus.github.io/articulos/estudio-team-cherry/</link>

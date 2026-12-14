@@ -32,3 +32,10 @@ url: assets/img/cm-virtual-boy.jpg https://upload.wikimedia.org/wikipedia/common
 url: assets/img/cm-game-boy-pocket.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Game-Boy-Pocket-FL.jpg/500px-Game-Boy-Pocket-FL.jpg
 url: assets/img/cm-wonderswan.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/WonderSwan-Black-Left.jpg/1280px-WonderSwan-Black-Left.jpg
 url: assets/img/cm-museo-nintendo.jpg https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Nintendo_Museum_Entrance.jpg/1280px-Nintendo_Museum_Entrance.jpg
+url: assets/img/ps-rr1-key.jpg https://image.api.playstation.com/vulcan/ap/rnd/202512/1908/dfaa824ece677bf5e60a9570737d6323a21c747508cd9ed1.jpg?w=1280
+url: assets/img/ps-rr1-shot1.jpg https://image.api.playstation.com/vulcan/ap/rnd/202512/1807/4a1a0ae5c01a2fa2026b4e0e2c3667f5c69b9f8f7b6127a6.jpg?w=1280
+url: assets/img/ps-aa2rr-shot1.jpg https://image.api.playstation.com/vulcan/ap/rnd/202505/0909/5b3cc404424d66b2a9d250e636dd75b9af2fc4741401d6eb.jpg?w=1280
+url: assets/img/ps-rave-title.jpg https://image.api.playstation.com/vulcan/ap/rnd/202602/1602/d219bc88500b99c4d0f4333bf9987f5bb850774294a99f6b.jpg?w=1280
+url: assets/img/ps-r4-title.jpg https://image.api.playstation.com/vulcan/ap/rnd/202303/0909/83dd37239151b233d3e3f1849539f5632c685c27b4d071aa.jpg?w=1280
+url: assets/img/ps-rr2psp-menu.jpg https://image.api.playstation.com/vulcan/ap/rnd/202204/2602/v1YsxUwvmAB83mbaNgOSG1Ob.jpg?w=1280
+url: assets/img/cm-ridge-racer-full-scale.jpg https://upload.wikimedia.org/wikipedia/commons/5/57/Ridge_racer_full_scale_stockton.jpg

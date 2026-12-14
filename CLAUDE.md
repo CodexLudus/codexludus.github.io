@@ -43,6 +43,7 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Nada de lenguaje esquemático ni con pinta de ficha: prosa natural, que no parezca escrito por un robot.
 - Títulos y subtítulos personales, aunque cueste algo de SEO. El <title> y la meta description pueden ser más descriptivos.
 - Nunca usar el guion largo; usar siempre el corto.
+- Las frases de fuentes en inglés se traducen por su sentido, no palabra por palabra. Revisar especialmente las expresiones hechas (por ejemplo, "put out to pasture" es jubilar o retirar, no "mandar a pastar"). Si se cita entre comillas, la traducción tiene que ser fiel al original.
 - Nada de referencias vagas o de "trastienda" como "la tienda", "la ficha", "la página": suenan a texto copiado de una ficha de producto y el lector no sabe de qué tienda se habla. Si un dato viene de una fuente concreta y conviene nombrarla, se nombra con claridad (una revista, una guía de trofeos, un ranking); si no aporta nada, se da el dato tal cual. Las fuentes siempre van también en la lista del final.
 - Extensión la que pida el tema; índice si es largo; tabla resumen cuando encaje.
 
