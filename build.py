@@ -54,11 +54,19 @@ def head(title, desc, path, image="/assets/img/logo-canal.jpg", extra=""):
 <link rel="icon" href="/assets/img/logo-canal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="{CSS_HREF}">
 {FEED_LINK}{extra}
 </head>
 <body>
 """
+
+# Versión de la hoja de estilos y del script (huella del contenido): GitHub Pages los deja en caché
+# 10 minutos, y con ?v= cada cambio llega al momento a todos los navegadores
+import hashlib
+def _huella(ruta):
+    return hashlib.sha1((ROOT / ruta).read_bytes()).hexdigest()[:10]
+CSS_HREF = "/assets/css/style.css?v=" + _huella("assets/css/style.css")
+JS_SRC = "/assets/js/site.js?v=" + _huella("assets/js/site.js")
 
 # Modo claro/oscuro: se aplica antes de pintar la página para que no parpadee
 THEME_INIT = "<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
@@ -84,7 +92,7 @@ ARCADE = ('<div class="arcade" hidden><div class="wrap"><div class="arcade-lane"
 FOOTER = ('<footer class="site-foot">' + ARCADE + '<div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
           '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="/suscribirse/">Suscríbete</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>'
           + '\n<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
-          + '\n<script src="/assets/js/site.js" defer></script>')
+          + f'\n<script src="{JS_SRC}" defer></script>')
 
 def compartir(p):
     """Bloque de compartir de cada artículo. Son enlaces normales de cada red (sin scripts
@@ -247,8 +255,9 @@ for p, carpeta in [(x, "articulos") for x in posts] + [(x, "borradores") for x i
     s = f.read_text(encoding="utf-8")
     if 'type="application/rss+xml"' not in s:
         s = s.replace("</head>", FEED_LINK + "\n</head>", 1)
+    s = re.sub(r'href="/assets/css/style\.css[^"]*"', lambda m: f'href="{CSS_HREF}"', s)
     s = re.sub(r'<header class="site-head">.*?</header>', lambda m: header("/articulos/"), s, count=1, flags=re.S)
-    s = re.sub(r'<footer class="site-foot">.*?</footer>(\n<script (?:data-goatcounter=|src="/assets/js/site\.js")[^\n]*</script>)*', lambda m: FOOTER, s, count=1, flags=re.S)
+    s = re.sub(r'<footer class="site-foot">.*?</footer>(\n<script (?:data-goatcounter=|src="/assets/js/site\.js[^"]*")[^\n]*</script>)*', lambda m: FOOTER, s, count=1, flags=re.S)
     cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
     s = re.sub(r'<div class="meta">(.*?)(?:<span class="chips">.*?</span>)?</div>', lambda m: f'<div class="meta">{m.group(1)}<span class="chips">{cats}</span></div>', s, count=1, flags=re.S)
     # Orden fijo al final de cada artículo: texto, compartir, comentarios y, al final, las fuentes
