@@ -79,7 +79,7 @@
   }
   // Pie animado: un personaje de píxeles corre por un carril y le pasan cosas al azar
   // (saltos, monedas, enemigos, murciélagos, sprints, pausas). Debajo, el total de visitas de
-  // GoatCounter (puede ir hasta 4 horas por detrás); si no llega, el carril sale igual sin número.
+  // un contador propio en Abacus; si no responde, el carril sale igual sin número.
   (function () {
     var caja = document.querySelector('.arcade');
     if (!caja) return;
@@ -364,10 +364,24 @@
       var demo = caja.dataset.demo;
       if (demo) { marcador(parseInt(demo, 10)); return; }
       if (!window.fetch) return;
-      fetch('https://codexludus.goatcounter.com/counter/TOTAL.json')
+      // Contador propio en Abacus (abacus.jasoncameron.dev), no en GoatCounter: los bloqueadores
+      // cortan goatcounter.com y este no. Suma una visita por sesión del navegador (la primera
+      // página que se abre); en el resto de páginas solo lee el total.
+      var API = 'https://abacus.jasoncameron.dev/', CLAVE = 'codexludus.github.io/visitas';
+      // Para no contar las visitas del dueño: abrir la web una vez con ?nocontar en cada navegador
+      // (se guarda en ese navegador hasta que se borren sus datos); ?contar lo deshace.
+      var nueva = true;
+      try {
+        var q = location.search;
+        if (/[?&]nocontar\b/.test(q)) localStorage.setItem('cl-nocontar', '1');
+        if (/[?&]contar\b/.test(q)) localStorage.removeItem('cl-nocontar');
+        nueva = !sessionStorage.getItem('cl-visita') && !localStorage.getItem('cl-nocontar');
+      } catch (e) {}
+      fetch(API + (nueva ? 'hit/' : 'get/') + CLAVE)
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
-          var n = j && parseInt(String(j.count).replace(/\D/g, ''), 10);
+          var n = j && parseInt(j.value, 10);
+          if (nueva && n > 0) { try { sessionStorage.setItem('cl-visita', '1'); } catch (e) {} }
           if (n > 0) marcador(n);
         })
         .catch(function () {});

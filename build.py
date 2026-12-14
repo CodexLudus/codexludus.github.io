@@ -83,8 +83,8 @@ def header(actual):
             f'<nav class="site-nav" aria-label="Menú principal">{links}<a class="nav-pc" href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a>{THEME_BTN}</nav></div></header>')
 
 # Pie animado: carril con un personaje de píxeles al que le pasan cosas al azar, y debajo el total
-# de visitas de GoatCounter (/counter/TOTAL.json, opción "allow using the visitor counter" activada
-# en la cuenta). Lo pinta assets/js/site.js; si no llega el número, el carril sale igual sin marcador.
+# de visitas de un contador propio en Abacus (abacus.jasoncameron.dev), que los bloqueadores no cortan.
+# Lo pinta assets/js/site.js; si no hay número, el carril sale igual sin marcador.
 ARCADE = ('<div class="arcade" hidden><div class="wrap"><div class="arcade-lane" aria-hidden="true"></div>'
           '<p class="arcade-score" hidden><span class="arcade-label" aria-hidden="true"></span>'
           '<span class="arcade-digits" aria-hidden="true"></span><span class="arcade-sr"></span></p></div></div>')
