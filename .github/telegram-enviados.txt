@@ -5,3 +5,4 @@ gunpei-yokoi
 saga-fear
 estudio-team-cherry
 saga-ridge-racer
+mecanica-viaje-rapido
