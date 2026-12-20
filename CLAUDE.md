@@ -51,6 +51,7 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Material promocional oficial de tiendas (Steam, PlayStation Store, Nintendo, Microsoft), citando la fuente en el pie.
 - También fotos de Wikimedia Commons con licencia libre (dominio público, CC BY o CC BY-SA), con autor, licencia y enlace a la ficha de Commons en el pie y en las fuentes. Sirven para edificios, consolas, objetos y lugares; nunca retratos de personas reales.
 - Ilustraciones propias en SVG dentro del HTML (esquemas, diagramas), con el pie "Ilustración de Codex Ludus".
+- Juegos antiguos, que ya no están en tiendas: portadas y capturas de libretro-thumbnails (repos de github.com/libretro-thumbnails por sistema, carpetas Named_Boxarts y Named_Snaps, nombres No-Intro), guardadas como assets/img/retro-SAGA-JUEGO-portada.jpg y -captura.png|jpg y con "Fuente: libretro-thumbnails." en el pie y en las fuentes. Mirar cada imagen antes de usarla: hay marcas de agua y ficheros mal puestos. Van juntas en una fila: figure con class="fig-fila", un div dentro y cada img con style="flex:ANCHO/ALTO 1 0". Cada juego con apartado propio debe llevar imagen siempre que exista: un artículo largo sin ellas no se lee.
 - Nada de fan art ni imágenes sacadas de otras webs.
 - Imágenes verticales o pequeñas: figure con class="fig-narrow". Ilustraciones SVG: figure con class="fig-svg".
 - Steam: referenciar assets/img/steam-APPID-header.jpg o steam-APPID-shotN.jpg en el HTML; el flujo .github/workflows/imagenes.yml las descarga.
@@ -62,6 +63,12 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Categorías definidas en build.py (CATEGORIAS); se pueden añadir nuevas cuando haga falta. Claude elige la categoría de cada post.
 - build.py añade a cada artículo el bloque "¿Te ha gustado? Compártelo" (X, Bluesky, Threads, WhatsApp, Telegram, copiar enlace y, si el navegador lo permite, el menú de compartir del sistema), y deja el final de cada artículo siempre en este orden: texto, compartir, comentarios ("¿Y tú qué opinas?") y por último las fuentes, porque la mayoría de lectores no baja hasta el final. Al escribir un artículo nuevo, poner los comentarios antes de las fuentes. Son enlaces de compartir oficiales de cada red, sin scripts de terceros ni API. Mincho lo usa para publicar cada artículo nuevo en sus redes.
 - Tras añadir o cambiar un post, ejecutar `python3 build.py`: regenera portada, archivo con buscador (/articulos/), categorías, menú y pie comunes de cada artículo, y sitemap.xml.
+
+## Del cómic al videojuego (sección de los domingos)
+- Categoría "Del cómic al videojuego": un artículo cada domingo por la mañana sobre un cómic (europeo, español, americano o manga) y los videojuegos que salieron de él. Siempre en esa dirección, del cómic al videojuego.
+- Es un artículo como los demás: sin pestaña propia, solo su categoría. Se prepara durante la semana anterior, se guarda en borradores y el domingo solo se publica.
+- Estructura: el cómic primero (autores, historia, situación actual de la obra) y luego los juegos: plataformas, desarrolladores, particularidades jugables y una sinopsis muy corta. Cuantos más juegos, menos texto por juego.
+- Manga: las fuentes son más difíciles; contrastar con especial cuidado.
 
 ## Entrevistas y análisis
 - Son artículos como los demás: no tienen sección propia en la web, solo sus categorías ("Entrevistas" y "Análisis") para poder filtrarlos.
