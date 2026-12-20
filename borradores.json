@@ -1,1 +1,41 @@
-[]
+[
+ {
+  "slug": "entrevista-charlie-kill-fee",
+  "title": "Charlie, creador de Kill Fee: «Si fuera por mí, hasta elegirías la pólvora de las balas»",
+  "summary": "Hablamos con el desarrollador en solitario de Kill Fee: XCOM: Apocalypse y Duke Nukem 3D como inspiración, un humo simulado en la GPU que se calcula en menos de 0,1 ms, enemigos colocados según una curva de tensión, la vida indie y su opinión sobre la IA.",
+  "date": "2026-12-20",
+  "image": "/assets/img/steam-5591630-header.jpg",
+  "categories": [
+   "Entrevistas"
+  ],
+  "tags": [
+   "PC",
+   "Indie",
+   "Shooter",
+   "Entrevistas"
+  ],
+  "keywords": [
+   "Kill Fee",
+   "entrevista",
+   "shooter táctico",
+   "vista cenital",
+   "Hotline Miami",
+   "Rainbow Six",
+   "Raven Shield",
+   "XCOM: Apocalypse",
+   "Duke Nukem 3D",
+   "simulación de humo",
+   "GPU",
+   "Jos Stam",
+   "generación procedural",
+   "curva de tensión",
+   "GameMaker Studio 2",
+   "IA",
+   "inteligencia artificial",
+   "desarrollo indie",
+   "Quasimorph",
+   "Steam Deck",
+   "Charlie"
+  ]
+ }
+]

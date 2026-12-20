@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrevista a Charlie, el creador de Kill Fee: humo en la GPU, XCOM: Apocalypse y la IA en el desarrollo indie | Codex Ludus</title>
+<meta name="description" content="Entrevista a Charlie, desarrollador en solitario de Kill Fee, el shooter táctico con vista cenital que mezcla Hotline Miami y Rainbow Six: sus inspiraciones, cómo genera sus niveles, el humo simulado en la GPU, la vida de un desarrollador indie y su opinión sobre la IA.">
+<link rel="canonical" href="https://codexludus.github.io/articulos/entrevista-charlie-kill-fee/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Charlie, creador de Kill Fee: «Si fuera por mí, hasta elegirías la pólvora de las balas»">
+<meta property="og:description" content="Hablamos con el desarrollador en solitario de Kill Fee sobre sus inspiraciones, su humo simulado en la GPU, la vida indie y la IA.">
+<meta property="og:image" content="https://codexludus.github.io/assets/img/steam-5591630-header.jpg">
+<meta property="og:url" content="https://codexludus.github.io/articulos/entrevista-charlie-kill-fee/">
+<link rel="icon" href="/assets/img/logo-canal.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=bcc704f6be">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Charlie, creador de Kill Fee: «Si fuera por mí, hasta elegirías la pólvora de las balas»","datePublished":"2027-01-05","inLanguage":"es","image":"https://codexludus.github.io/assets/img/steam-5591630-header.jpg","author":{"@type":"Organization","name":"Codex Ludus"},"publisher":{"@type":"Organization","name":"Codex Ludus"}}</script>
+<link rel="alternate" type="application/rss+xml" title="Codex Ludus" href="/feed.xml">
+</head>
+<body>
+<header class="site-head"><script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script><div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a><nav class="site-nav" aria-label="Menú principal"><a href="/" class="nav-pc">Inicio</a><a href="/articulos/" aria-current="page">Artículos</a><a href="/categorias/">Categorías</a><a href="/suscribirse/">Suscríbete</a><a class="nav-pc" href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a><button class="theme-toggle" type="button" aria-label="Cambiar modo de color" hidden><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></nav></div></header>
+<main><article class="wrap">
+<h1>Charlie, creador de Kill Fee: «Si fuera por mí, hasta elegirías la pólvora de las balas»</h1>
+<p class="lede"><em>Kill Fee</em> es un shooter táctico con vista cenital que mezcla la velocidad de <em>Hotline Miami</em> con la planificación de <em>Rainbow Six</em>, en una ciudad donde la violencia se subcontrata. Detrás hay una sola persona, Charlie, que nos cedió una clave de su playtest cerrado para el canal. En nuestro short de YouTube contamos su curiosidad favorita, la fiesta de la discoteca. Ahora le toca hablar a él: de dónde salen sus ideas, cómo consigue que el humo de todo un nivel se calcule en menos de una décima de milisegundo, qué supone hacer un juego en solitario y qué piensa de la inteligencia artificial.</p>
+<div class="meta">5 de enero de 2027. Lectura de 12 minutos.<span class="chips"><a class="chip" href="/categorias/entrevistas/">Entrevistas</a></span></div>
+
+<figure><img src="/assets/img/steam-5591630-header.jpg" alt="Imagen oficial de Kill Fee" width="460" height="215"><figcaption>Kill Fee. Imagen promocional oficial, fuente: Steam.</figcaption></figure>
+
+<p class="note">La entrevista se hizo por correo electrónico y en inglés. La traducción es de Codex Ludus y respeta lo que dice cada respuesta: no hemos añadido, quitado ni cambiado nada de su contenido.</p>
+
+<div class="toc"><strong>En esta entrevista</strong><ol>
+<li><a href="#charlie">Quién es Charlie</a></li>
+<li><a href="#kill-fee">Kill Fee, por dentro</a></li>
+<li><a href="#indie">Hacer un juego en solitario</a></li>
+<li><a href="#ia">La IA en el desarrollo de videojuegos</a></li>
+<li><a href="#herramientas">Herramientas</a></li>
+<li><a href="#futuro">Lo que viene</a></li>
+<li><a href="#donde">Dónde seguir Kill Fee</a></li>
+</ol></div>
+
+<h2 id="charlie">Quién es Charlie</h2>
+<p><strong>Preséntate para quien todavía no te conozca: ¿quién es Charlie?</strong></p>
+<p>¡Hola! Soy Charlie, el desarrollador en solitario que está creando <em>Kill Fee</em>, un shooter táctico con vista cenital y acción frenética, ambientado en una ciudad donde la violencia se subcontrata. De día soy investigador en gráficos y de noche desarrollo juegos por afición. También tengo perro, soy padre y muchas otras cosas.</p>
+
+<p><strong>¿Cuál fue el primer videojuego que te enganchó, y cuál te hizo querer hacer los tuyos?</strong></p>
+<p>Mi videojuego favorito de todos los tiempos es <em>XCOM: Apocalypse</em> (¡seguramente el menos valorado de los XCOM!). Tiene algo que nunca he sabido explicar del todo y que hace que su mundo parezca muy vivo, como si tus acciones tuvieran consecuencias reales. Es la sensación que intento conseguir en <em>Kill Fee</em>.</p>
+
+<p><strong>¿Cómo compaginas tu trabajo con el desarrollo de Kill Fee? ¿Cómo es una semana normal?</strong></p>
+<p>¡Está siendo duro! Básicamente trabajo en él cuando puedo: algunas noches y un poco aquí y allá los fines de semana. Lo realmente difícil es encontrar tiempo para todo lo que no es trabajar en el juego en sí, como el marketing.</p>
+
+<figure><img src="/assets/img/steam-5591630-shot0.jpg" alt="Captura de Kill Fee (1)" width="1920" height="1080" loading="lazy"><figcaption>Kill Fee. Imagen promocional oficial, fuente: Steam.</figcaption></figure>
+
+<h2 id="kill-fee">Kill Fee, por dentro</h2>
+<p><strong>¿De dónde salió la idea de mezclar la velocidad de Hotline Miami con la planificación de Rainbow Six Siege?</strong></p>
+<p>Empecé haciendo los escenarios destructibles, junto con la simulación del humo, como una especie de demo técnica y solo para divertirme. Luego fui añadiendo más elementos de juego, como los enemigos, ¡y a partir de ahí la cosa fue creciendo sin parar! <em>Hotline Miami</em> me gustó muchísimo y fue una inspiración para la sensación general del juego, pero los <em>Rainbow Six</em> siempre me han encantado (sobre todo los antiguos, como <em>Raven Shield</em>), así que quería trasladar al juego esa idea de planificar con antelación y abrir brecha en puertas y paredes.</p>
+
+<p><strong>El juego se ambienta en un futuro en el que las empresas subcontratan la violencia. ¿De dónde sale ese mundo y qué querías contar con él?</strong></p>
+<p>Todavía estoy construyendo el mundo del juego. Intento encontrar un buen equilibrio entre los tópicos del cyberpunk y de las distopías y una voz y un ambiente propios. La ciudad y las corporaciones, de hecho, están muy inspiradas en mi juego favorito de todos los tiempos, <em>X-Com: Apocalypse</em>, que tenía una ciudad muy chula y corporaciones que se relacionaban entre sí. Eso hacía que todo pareciera muy vivo.</p>
+
+<p><strong>En nuestro short contamos tu curiosidad favorita: la fiesta de la discoteca. ¿Por qué meter tantas interacciones (cisternas, grifos, fotocopiadoras...) que no sirven para jugar?</strong></p>
+<p>Esto viene de otra de mis inspiraciones: <em>Duke Nukem 3D</em>. Jugaba de niño y me pasaba horas intentando jugar al billar en sus mesas, disparando a las bolas con la pistola, y quería llevar también a este juego ese nivel de interacción con el escenario. Aunque la mayoría no tienen ninguna función, estoy pensando en añadirles alguna mecánica, como que hagan ruido.</p>
+
+<p><strong>Nos contaste que tirar a alguien por una ventana de una patada empezó siendo un accidente. ¿Cómo fue ese momento y cómo pasó de error a mecánica?</strong></p>
+<p>Al principio los niveles no eran rascacielos, pero quedó claro que un nivel necesita algún tipo de «borde», y convertirlos en rascacielos hacía que ese límite resultara natural y no pareciera una frontera artificial. Las ventanas ya las había añadido antes, y también había hecho que se rompieran al lanzar a los enemigos contra ellas de una patada. Pero cuando las usé para rodear el borde del nuevo mapa de rascacielos, ¡de repente me di cuenta de que había dado con un filón para la comedia!</p>
+
+<p><strong>El humo es una simulación de fluidos en la GPU que reacciona a las balas y a las explosiones. ¿Qué fue lo más difícil de conseguir y cuánto tiempo te llevó?</strong></p>
+<p>La primera versión está muy inspirada en <a href="https://graphics.cs.cmu.edu/nsp/course/15-464/Fall09/papers/StamFluidforGames.pdf">este famoso artículo</a>. Pero ese método funciona en la CPU, así que no era muy práctico para el juego. Tuve que hacer algunos ajustes en el algoritmo para que fuera compatible con la GPU, y una vez hecho eso, no fue tan complicado ejecutarlo todo en un <em>compute shader</em>. Ahora calcular todo el movimiento del humo lleva menos de 0,1 milisegundos. ¡Y queda genial!</p>
+<p class="note">Nota de Codex Ludus: el artículo que enlaza Charlie es «Real-Time Fluid Dynamics for Games», de Jos Stam, un trabajo muy conocido sobre cómo simular fluidos en tiempo real en juegos. Un <em>compute shader</em> es un programa que se ejecuta en la tarjeta gráfica para hacer cálculos.</p>
+
+<figure><img src="/assets/img/steam-5591630-shot1.jpg" alt="Captura de Kill Fee (2)" width="1920" height="1080" loading="lazy"><figcaption>Kill Fee. Imagen promocional oficial, fuente: Steam.</figcaption></figure>
+
+<p><strong>Tu motor de audio calcula la reverberación de cada entorno. ¿Qué diferencia debería notar el jugador en un tiroteo gracias a eso?</strong></p>
+<p>La idea no es tanto que el jugador lo note claramente, sino que sea un efecto sutil que haga que el juego se sienta «como tiene que ser» y vivo. Al pasar de habitaciones pequeñas y enmoquetadas a espacios más grandes revestidos de hormigón, notarás la diferencia en cómo suenan las armas.</p>
+
+<p><strong>Los niveles son destructibles y se generan de forma procedural. ¿Cómo consigues que un nivel aleatorio siga teniendo sentido para planificar un asalto?</strong></p>
+<p>¡Sí! Eso es clave. Poner paredes al azar no da un nivel interesante, así que hay que trasladar tu propia filosofía de diseño de niveles al generador aleatorio. Tengo unos cuantos trucos, pero quizá el más interesante es cómo coloco a los enemigos. Hago un mapa de probabilidad de por dónde es más probable que vaya o esté el jugador en el nivel, y en qué momento. Después sitúo a los guardias para que el ritmo de la acción se ajuste a una «curva de tensión» que tengo definida, lo que básicamente significa mucha acción salpicada de momentos más tranquilos en los que puedes tomarte un respiro y planificar tu siguiente movimiento.</p>
+
+<p><strong>¿Hay alguna mecánica o idea que te encantara y tuvieras que quitar?</strong></p>
+<p>Me encantan los sistemas complejos en los juegos. Si fuera por mí, hasta elegirías el tipo de pólvora que llevan las balas. Pero eso no les gusta a todos los jugadores, así que he estado trabajando para conservar esa esencia y, a la vez, simplificar la forma de jugar para que sea fácil de entender, pero siga siendo satisfactoria para quienes disfrutan optimizando su equipamiento y las elecciones de su árbol de habilidades.</p>
+
+<figure><img src="/assets/img/steam-5591630-shot2.jpg" alt="Captura de Kill Fee (3)" width="1920" height="1080" loading="lazy"><figcaption>Kill Fee. Imagen promocional oficial, fuente: Steam.</figcaption></figure>
+
+<h2 id="indie">Hacer un juego en solitario</h2>
+<p><strong>¿Por qué hacerlo todo tú solo? ¿Qué es lo mejor y lo peor de trabajar sin equipo?</strong></p>
+<p>Empezó como un pequeño proyecto por afición, como ya he contado, y la verdad es que a partir de ahí no ha dejado de crecer. Que los niveles se generen de forma procedural facilita un poco crear contenido, porque no tengo que diseñar a mano cientos de niveles y puedo dedicar ese tiempo a otras cosas, como pulir el diseño del juego, el arte y la música.</p>
+
+<p><strong>¿Qué parte del desarrollo se te da peor o te gusta menos (arte, música, marketing...)? ¿Cómo lo llevas?</strong></p>
+<p>No soy un gran artista. Para compensarlo, me esfuerzo mucho en simular cosas físicas: el humo, una iluminación bien hecha y demás ayudan a dar vida a mi pixel art (no muy bueno) de una forma agradable y coherente.</p>
+
+<p><strong>¿Qué has aprendido del playtest cerrado? ¿Algún comentario de los jugadores te hizo cambiar algo?</strong></p>
+<p>¡Sí! Ya he hecho literalmente cientos de cambios a partir de los comentarios de los jugadores, y voy a seguir haciéndolo. Es muy útil saber qué es lo que más les gusta y de qué les gustaría ver más o menos. Aunque a veces lo difícil es encontrar el equilibrio entre esos comentarios y mi visión del juego. Simplemente tienes que confiar en que, al final, todo encajará bien.</p>
+
+<p><strong>¿Qué es lo más difícil hoy en día para que la gente se entere de que existe un juego indie?</strong></p>
+<p>Cada vez salen más juegos, y muchos son fantásticos. Como jugador, eso me parece maravilloso, pero puede significar que hay algo más de competencia por la atención de la gente. En general, me gusta pensar que un buen juego acaba encontrando a quienes quieren jugarlo.</p>
+
+<p><strong>¿Qué consejo le darías a alguien que quiere hacer su primer juego en solitario?</strong></p>
+<p>Elige algo que te apasione, pero también algo de alcance pequeño. Hacer un juego entero es muy difícil, así que empezar con una idea modesta hace mucho más probable que llegues a la meta y aprendas más por el camino.</p>
+
+<figure><img src="/assets/img/steam-5591630-shot3.jpg" alt="Captura de Kill Fee (4)" width="1920" height="1080" loading="lazy"><figcaption>Kill Fee. Imagen promocional oficial, fuente: Steam.</figcaption></figure>
+
+<h2 id="ia">La IA en el desarrollo de videojuegos</h2>
+<p><strong>Como investigador en gráficos, ¿cómo ves el papel de la IA en el desarrollo de videojuegos ahora mismo?</strong></p>
+<p>Hay todo un abanico de usos de la IA: algunos me parecen geniales y otros no tanto. Algo que me ha llamado la atención últimamente es el renderizado neuronal (<em>neural rendering</em>): básicamente, entrenar una red neuronal para un solo fin, como dibujar nubes volumétricas, de forma que sea mucho más rápido que con los métodos tradicionales, ¡y que además quede mucho mejor! Creo que cosas así son un buen uso de la tecnología de IA.</p>
+
+<p><strong>¿Usas herramientas de IA en Kill Fee? Si es así, ¿para qué? Y si no, ¿por qué?</strong></p>
+<p>Uso algunas herramientas de programación asistida por IA para las tareas repetitivas y aburridas, como depurar, y así liberar tiempo para lo creativo. ¡Me encanta poder usar técnicas de IA para ayudar a probar el juego y encontrar errores antes que los jugadores!</p>
+
+<p><strong>Hay mucho debate sobre la IA generativa para el arte, las voces y la música de los juegos. ¿Dónde pondrías tú el límite?</strong></p>
+<p><em>Kill Fee</em> no usa IA generativa ni para el arte ni para la música. En general, creo que le corresponde al creador asegurarse de que lo que haga, lo haga como lo haga, encaje exactamente con su visión original. La visión del creador es lo más importante, porque es lo que marca el ambiente del juego.</p>
+
+<p><strong>¿Crees que la IA va a ayudar a los desarrolladores en solitario como tú o les va a poner las cosas más difíciles?</strong></p>
+<p>Como toda tecnología nueva, creo que puede tener su lado bueno y su lado malo. Como he dicho, a mí me está resultando útil para liberar tiempo para lo creativo, que es lo más importante, y así poder hacer realidad mi visión del juego sin atascarme en algunas de las tareas menos emocionantes del desarrollo.</p>
+
+<figure><img src="/assets/img/steam-5591630-shot4.jpg" alt="Captura de Kill Fee (5)" width="1920" height="1080" loading="lazy"><figcaption>Kill Fee. Imagen promocional oficial, fuente: Steam.</figcaption></figure>
+
+<h2 id="herramientas">Herramientas</h2>
+<p><strong>¿Con qué motor y herramientas estás haciendo Kill Fee, y por qué los elegiste?</strong></p>
+<p>Uso GameMaker Studio 2. Simplemente lo conozco bien después de muchos años trasteando con él; no lo elegí frente a otras opciones por ningún motivo en especial.</p>
+
+<p><strong>Con tu experiencia en gráficos, ¿has programado tú mismo partes del motor?</strong></p>
+<p>No he programado partes del motor como tal, pero he tenido que hacer muchos apaños para que funcionen nuestro sistema de iluminación y las simulaciones del humo: son totalmente a medida.</p>
+
+<figure><img src="/assets/img/steam-5591630-shot5.jpg" alt="Captura de Kill Fee (6)" width="1920" height="1080" loading="lazy"><figcaption>Kill Fee. Imagen promocional oficial, fuente: Steam.</figcaption></figure>
+
+<h2 id="futuro">Lo que viene</h2>
+<p><strong>¿Cuándo podremos jugar a Kill Fee y en qué plataformas? ¿Te gustaría llevarlo a consolas?</strong></p>
+<p>Espero lanzar <em>Kill Fee</em> en el segundo trimestre de 2027, en PC y Steam Deck.</p>
+
+<p><strong>¿Qué viene después del lanzamiento: más contenido, el editor de niveles, la comunidad?</strong></p>
+<p>Espero poder seguir añadiendo contenido nuevo: tipos de nivel, armas, cosas así. También tengo previsto incluir un editor de niveles para que la comunidad pueda compartir sus creaciones.</p>
+
+<p><strong>Y para terminar: ¿qué juego indie les recomendarías a nuestros lectores?</strong></p>
+<p>Me inspiró bastante el ambiente de <em>Quasimorph</em>. Os recomiendo echarle un vistazo si os gusta la ciencia ficción o los roguelite de estrategia.</p>
+
+<figure><img src="/assets/img/steam-2059170-header.jpg" alt="Imagen oficial de Quasimorph" width="460" height="215"><figcaption>Quasimorph, la recomendación de Charlie. Imagen promocional oficial, fuente: Steam.</figcaption></figure>
+<p class="note">Nota de Codex Ludus: <em>Quasimorph</em> es un juego de rol táctico por turnos del estudio Magnum Scriptum, editado por HypeTrain Digital. Salió del acceso anticipado el 31 de julio de 2026 y se puede jugar en PC, en <a href="https://store.steampowered.com/app/2059170/Quasimorph/">Steam</a>, <a href="https://www.gog.com/es/game/quasimorph">GOG</a> y <a href="https://store.epicgames.com/es-ES/p/quasimorph-6d2b87">Epic Games Store</a>. Desde el 17 de diciembre de 2026 también está en Xbox Series X|S, según anunció su editora.</p>
+
+<h2 id="donde">Dónde seguir Kill Fee</h2>
+<p><em>Kill Fee</em> todavía no está a la venta. Charlie espera lanzarlo en el segundo trimestre de 2027, en PC y Steam Deck. Mientras tanto, se puede añadir a la lista de deseados en Steam para recibir un aviso cuando salga. Enlace comprobado el 20 de diciembre de 2026:</p>
+<div class="scroll"><table>
+<thead><tr><th>Juego</th><th>Dónde</th></tr></thead>
+<tbody>
+<tr><td>Kill Fee</td><td><a href="https://store.steampowered.com/app/5591630/Kill_Fee/">Steam (PC)</a></td></tr>
+</tbody></table></div>
+
+<section class="share" aria-label="Compartir este artículo"><h2>¿Te ha gustado? Compártelo</h2><div class="chips"><a class="chip" href="https://x.com/intent/tweet?text=Charlie%2C%20creador%20de%20Kill%20Fee%3A%20%C2%ABSi%20fuera%20por%20m%C3%AD%2C%20hasta%20elegir%C3%ADas%20la%20p%C3%B3lvora%20de%20las%20balas%C2%BB&amp;url=https%3A%2F%2Fcodexludus.github.io%2Farticulos%2Fentrevista-charlie-kill-fee%2F" target="_blank" rel="noopener">X</a><a class="chip" href="https://bsky.app/intent/compose?text=Charlie%2C%20creador%20de%20Kill%20Fee%3A%20%C2%ABSi%20fuera%20por%20m%C3%AD%2C%20hasta%20elegir%C3%ADas%20la%20p%C3%B3lvora%20de%20las%20balas%C2%BB%20https%3A//codexludus.github.io/articulos/entrevista-charlie-kill-fee/" target="_blank" rel="noopener">Bluesky</a><a class="chip" href="https://www.threads.com/intent/post?text=Charlie%2C%20creador%20de%20Kill%20Fee%3A%20%C2%ABSi%20fuera%20por%20m%C3%AD%2C%20hasta%20elegir%C3%ADas%20la%20p%C3%B3lvora%20de%20las%20balas%C2%BB&amp;url=https%3A%2F%2Fcodexludus.github.io%2Farticulos%2Fentrevista-charlie-kill-fee%2F" target="_blank" rel="noopener">Threads</a><a class="chip" href="https://wa.me/?text=Charlie%2C%20creador%20de%20Kill%20Fee%3A%20%C2%ABSi%20fuera%20por%20m%C3%AD%2C%20hasta%20elegir%C3%ADas%20la%20p%C3%B3lvora%20de%20las%20balas%C2%BB%20https%3A//codexludus.github.io/articulos/entrevista-charlie-kill-fee/" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="https://t.me/share/url?url=https%3A%2F%2Fcodexludus.github.io%2Farticulos%2Fentrevista-charlie-kill-fee%2F&amp;text=Charlie%2C%20creador%20de%20Kill%20Fee%3A%20%C2%ABSi%20fuera%20por%20m%C3%AD%2C%20hasta%20elegir%C3%ADas%20la%20p%C3%B3lvora%20de%20las%20balas%C2%BB" target="_blank" rel="noopener">Telegram</a><button type="button" class="chip copy" data-copy="https://codexludus.github.io/articulos/entrevista-charlie-kill-fee/">Copiar enlace</button><button type="button" class="chip share-native" data-title="Charlie, creador de Kill Fee: «Si fuera por mí, hasta elegirías la pólvora de las balas»" data-url="https://codexludus.github.io/articulos/entrevista-charlie-kill-fee/" hidden>Más opciones</button></div></section>
+<section class="comments" id="comentarios">
+<h2>¿Y tú qué opinas?</h2>
+<p>¿Te animarías a planificar un asalto en <em>Kill Fee</em> o eres más de entrar a lo loco, al estilo <em>Hotline Miami</em>? ¿Qué te parece cómo usa Charlie la IA? Y si eres de los que también se pasaban horas en las mesas de billar de <em>Duke Nukem 3D</em>, cuéntanoslo. Si ves algún dato que no cuadra, dínoslo y lo revisamos.</p>
+<p class="note">Para comentar necesitas una cuenta de GitHub.</p>
+<script src="https://giscus.app/client.js" data-repo="CodexLudus/codexludus.github.io" data-repo-id="R_kgDOWEYfjg" data-category="Announcements" data-category-id="DIC_kwDOWEYfjs4DMf95" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="es" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<section class="sources"><h2>Fuentes</h2><ol>
+<li>Entrevista a Charlie por correo electrónico, diciembre de 2026, Codex Ludus</li>
+<li><a href="https://store.steampowered.com/app/5591630/Kill_Fee/">Kill Fee</a>, Steam</li>
+<li><a href="https://graphics.cs.cmu.edu/nsp/course/15-464/Fall09/papers/StamFluidforGames.pdf">Real-Time Fluid Dynamics for Games</a>, Jos Stam</li>
+<li><a href="https://store.steampowered.com/app/2059170/Quasimorph/">Quasimorph</a>, Steam</li>
+<li><a href="https://www.gog.com/es/game/quasimorph">Quasimorph</a>, GOG</li>
+<li><a href="https://store.epicgames.com/es-ES/p/quasimorph-6d2b87">Quasimorph</a>, Epic Games Store</li>
+<li><a href="https://www.gamespress.com/Quasimorph-Is-Now-Available-on-Xbox-and-Receives-Update-11">Quasimorph llega a Xbox y recibe la actualización 1.1</a>, nota de prensa de HypeTrain Digital en Gamespress</li>
+</ol></section>
+</article></main>
+<footer class="site-foot"><div class="arcade" hidden><div class="wrap"><div class="arcade-lane" aria-hidden="true"></div><p class="arcade-score" hidden><span class="arcade-label" aria-hidden="true"></span><span class="arcade-digits" aria-hidden="true"></span><span class="arcade-sr"></span></p></div></div><div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span><span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="/suscribirse/">Suscríbete</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>
+<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/js/site.js?v=d5a9ecb13b" defer></script>
+</body>
+</html>
