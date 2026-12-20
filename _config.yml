@@ -6,3 +6,5 @@ exclude:
   - borradores
   - borradores.json
   - BORRADORES.md
+  - plantillas
+  - muneco.json

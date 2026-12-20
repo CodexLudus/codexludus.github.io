@@ -20,9 +20,12 @@
   function pintar() {
     if (!btn) return;
     var oscuro = actual() === 'dark';
-    btn.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-    btn.setAttribute('title', oscuro ? 'Modo claro' : 'Modo oscuro');
-    btn.dataset.mode = oscuro ? 'dark' : 'light';
+    var texto = oscuro ? 'Encender la luz' : 'Apagar la luz';
+    btn.setAttribute('aria-label', texto);
+    btn.setAttribute('title', texto);
+    var rotulo = btn.querySelector('span');
+    if (rotulo) rotulo.textContent = texto;
+    document.dispatchEvent(new Event('cl-luz'));
   }
   if (btn) {
     btn.hidden = false;
@@ -86,6 +89,7 @@
     var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var NS = 'http://www.w3.org/2000/svg';
     var carril = caja.querySelector('.arcade-lane');
+    var pie = caja.parentNode; // el marcador está en el suelo, debajo del carril
     caja.hidden = false;
 
     // Letras y números de 3x5 píxeles
@@ -156,14 +160,14 @@
     // Marcador: con null pinta rayas (todavía no hay dato); se puede llamar varias veces
     var puesto = 0, obsMarcador = null, turno = 0;
     function marcador(n) {
-      var p = caja.querySelector('.arcade-score'), digitos = caja.querySelector('.arcade-digits');
-      var etiqueta = caja.querySelector('.arcade-label');
+      var p = pie.querySelector('.arcade-score'), digitos = pie.querySelector('.arcade-digits');
+      var etiqueta = pie.querySelector('.arcade-label');
       if (!etiqueta.firstChild) etiqueta.appendChild(rotulo('VISITAS', 3));
       p.hidden = false;
       function pinta(txt) { digitos.textContent = ''; digitos.appendChild(rotulo(txt, 5)); }
       if (n === null) { pinta('------'); return; }
       var largo = Math.max(6, String(n).length), yo = ++turno;
-      caja.querySelector('.arcade-sr').textContent = n.toLocaleString('es-ES') + ' visitas';
+      pie.querySelector('.arcade-sr').textContent = n.toLocaleString('es-ES') + ' visitas';
       function cifra(v) { puesto = v; pinta(String(v).padStart(largo, '0')); }
       if (obsMarcador) { obsMarcador.disconnect(); obsMarcador = null; }
       if (quieto || !window.IntersectionObserver) { cifra(n); return; }

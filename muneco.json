@@ -1,0 +1,25 @@
+{
+  "comic-asterix-obelix": {
+    "portada": ["Más de cuarenta juegos de Astérix. Menuda poción.", "Astérix reparte desde la Atari 2600. Los romanos, cobrando."]
+  },
+  "mecanica-viaje-rapido": {
+    "portada": ["Viaje rápido: de los zancudos de Morrowind a una caja de cartón.", "Yo el viaje rápido lo hago saltando de balda en balda."]
+  },
+  "saga-ridge-racer": {
+    "portada": ["En Ridge Racer derrapan de lado. Yo, de morros.", "El de Ridge Racer se lee con el volante en la mano."]
+  },
+  "estudio-team-cherry": {
+    "portada": ["Los de Hollow Knight: un estudio pequeño y unos bichos enormes.", "La de Silksong sí que salta. Yo hago lo que puedo."]
+  },
+  "saga-fear": {
+    "portada": [{"claro": "El de F.E.A.R., mejor con la luz encendida.", "oscuro": "¿F.E.A.R. con la luz apagada? Qué valiente."}]
+  },
+  "gunpei-yokoi": {
+    "portada": ["Yokoi entró a arreglar máquinas de naipes. Mira cómo acabó.", "Game Boy, cruceta, Game & Watch... Yokoi no paraba."],
+    "articulo": [
+      {"tras": "kioto", "texto": "O sea, que entró a engrasar la máquina de las cartas."},
+      {"tras": "game-watch", "junto_a": "Cómo se aprovechaba un chip", "texto": "Un malabarista con 44 segmentos. Yo tengo 31 píxeles y se me cae todo."},
+      {"tras": "game-boy", "junto_a": "Entonces estamos bien", "texto": "¿En blanco y negro? Yo soy de un solo color y aquí sigo."}
+    ]
+  }
+}

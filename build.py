@@ -19,7 +19,8 @@ CATEGORIAS = {
     "Análisis": "Nuestra opinión sobre juegos que hemos jugado hasta el final. Si la clave nos la ha cedido el estudio, lo decimos desde el principio.",
     "Del cómic al videojuego": "Cada domingo, un cómic y los videojuegos que salieron de él: tebeo europeo y español, cómic americano y manga.",
 }
-PORTADA_MAX = 10
+# Portada: el último artículo sale en la tele y los siguientes en dos baldas de tres (una plaza es del muñeco)
+PORTADA_BALDA = 6
 # Suscripción: canal de Telegram (sin @) y enlace de alta por email de follow.it.
 # Si alguno está vacío, esa opción no aparece en /suscribirse/.
 TELEGRAM_CANAL = "codexludus"
@@ -27,6 +28,11 @@ FOLLOWIT_URL = ""
 FEED_TITULO = "Codex Ludus"
 FEED_DESC = "Sagas, historias de desarrollo y curiosidades de los videojuegos, contrastadas y con sus fuentes."
 FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="Codex Ludus" href="/feed.xml">'
+
+# Young Serif: títulos. Literata: lectura. Grandstander: lo que dice el muñeco, menús y botones
+FUENTES = '<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">'
+# Las ilustraciones SVG antiguas están medidas con Inter Tight: solo esos artículos la cargan
+FUENTES_SVG = FUENTES.replace("&family=Literata", "&family=Inter+Tight:wght@400;500;600;650&family=Literata")
 
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -54,7 +60,7 @@ def head(title, desc, path, image="/assets/img/logo-canal.jpg", extra=""):
 <meta name="google-site-verification" content="S9ADnGxBc_Ku_GOzrHphLwQ447avkSz921TxTCTraQY">
 <link rel="icon" href="/assets/img/logo-canal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+{FUENTES}
 <link rel="stylesheet" href="{CSS_HREF}">
 {FEED_LINK}{extra}
 </head>
@@ -71,10 +77,21 @@ JS_SRC = "/assets/js/site.js?v=" + _huella("assets/js/site.js")
 
 # Modo claro/oscuro: se aplica antes de pintar la página para que no parpadee
 THEME_INIT = "<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
-THEME_BTN = ('<button class="theme-toggle" type="button" aria-label="Cambiar modo de color" hidden>'
-             '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
-             '<svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
-             '</button>')
+THEME_BTN = ('<button class="theme-toggle" type="button" aria-label="Apagar la luz" hidden>'
+             '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8.5 3h7l4 10h-15Z" fill="currentColor"/><path d="M12 13v8M8 21h8" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>'
+             '<span>Apagar la luz</span></button>')
+
+# El muñeco: vive en el cuarto de la portada y comenta los artículos de pie en una balda.
+# Sus frases están en muneco.json: "portada" (sale una al azar en cada carga) y "articulo" (2 o 3,
+# cada una al final del apartado cuyo id se indica en "tras" o, con
+# "junto_a", justo después del párrafo o figura que contenga ese texto). Sin frases, el artículo sale sin él.
+CUARTO = (ROOT / "plantillas/cuarto.svg").read_text(encoding="utf-8").strip()
+FRASES = json.loads((ROOT / "muneco.json").read_text(encoding="utf-8"))
+_PIX = ["...###..", "..#####.", "..#.#.#.", "..#####.", "...###..", "..#####.", ".#.###.#", "..#...#."]
+_TRAZO = "".join(f"M{x} {y}h1v1h-1z" for y, fila in enumerate(_PIX) for x, c in enumerate(fila) if c == "#")
+def muneco(ancho):
+    return (f'<svg class="mu" viewBox="1 0 7 8" width="{ancho}" height="{round(ancho * 8 / 7)}" shape-rendering="crispEdges" aria-hidden="true">'
+            f'<path d="{_TRAZO}" fill="currentColor"/></svg>')
 
 def header(actual):
     items = [("Inicio", "/"), ("Artículos", "/articulos/"), ("Categorías", "/categorias/"), ("Suscríbete", "/suscribirse/")]
@@ -83,15 +100,14 @@ def header(actual):
     return (f'<header class="site-head">{THEME_INIT}<div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo-canal.jpg" alt="">Codex Ludus</a>'
             f'<nav class="site-nav" aria-label="Menú principal">{links}<a class="nav-pc" href="https://www.youtube.com/@CodexLudus/shorts">YouTube</a>{THEME_BTN}</nav></div></header>')
 
-# Pie animado: carril con un personaje de píxeles al que le pasan cosas al azar, y debajo el total
-# de visitas de un contador propio en Abacus (abacus.jasoncameron.dev), que los bloqueadores no cortan.
-# Lo pinta assets/js/site.js; si no hay número, el carril sale igual sin marcador.
-ARCADE = ('<div class="arcade" hidden><div class="wrap"><div class="arcade-lane" aria-hidden="true"></div>'
+# Pie: el suelo del cuarto. Arriba, un carril con el muñeco al que le pasan cosas al azar; debajo, los
+# enlaces y el total de visitas de un contador propio en Abacus (abacus.jasoncameron.dev), que los
+# bloqueadores no cortan. Lo pinta assets/js/site.js.
+FOOTER = ('<footer class="site-foot"><div class="arcade" hidden><div class="wrap"><div class="arcade-lane" aria-hidden="true"></div></div></div>'
+          '<div class="suelo"><div class="wrap"><span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="/suscribirse/">Suscríbete</a>'
+          f'<a href="https://t.me/{TELEGRAM_CANAL}">Telegram</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span>'
           '<p class="arcade-score" hidden><span class="arcade-label" aria-hidden="true"></span>'
-          '<span class="arcade-digits" aria-hidden="true"></span><span class="arcade-sr"></span></p></div></div>')
-
-FOOTER = ('<footer class="site-foot">' + ARCADE + '<div class="wrap"><span>Codex Ludus. La memoria del videojuego, abierta a todos.</span>'
-          '<span class="foot-links"><a href="/articulos/">Todos los artículos</a><a href="/suscribirse/">Suscríbete</a><a href="https://www.youtube.com/@CodexLudus/shorts">Canal de YouTube</a></span></div></footer>'
+          '<span class="arcade-digits" aria-hidden="true"></span><span class="arcade-sr"></span></p></div></div></footer>'
           + '\n<script data-goatcounter="https://codexludus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
           + f'\n<script src="{JS_SRC}" defer></script>')
 
@@ -116,11 +132,18 @@ def compartir(p):
             f'<button type="button" class="chip share-native" data-title="{esc(p["title"])}" data-url="{esc(url)}" hidden>Más opciones</button>'
             f'</div></section>')
 
-def tarjeta(p):
-    cats = " ".join(f'<a class="chip" href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
-    return (f'<li><div><h2><a href="/articulos/{p["slug"]}/">{esc(p["title"])}</a></h2><p>{esc(p["summary"])}</p>'
-            f'<div class="date">{fecha(p["date"])}</div><div class="chips">{cats}</div></div>'
-            f'<a href="/articulos/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{p["image"]}" alt="" width="460" height="215" loading="lazy"></a></li>')
+def fecha_cats(p):
+    f = fecha(p["date"])
+    if p["date"][:4] == posts[0]["date"][:4]:
+        f = f.rsplit(" de ", 1)[0]
+    return f + ". " + ", ".join(f'<a href="/categorias/{slugify(c)}/">{esc(c)}</a>' for c in p["categories"])
+
+# image_balda (opcional en posts.json): otra imagen para la balda cuando la principal se corta mal
+def tarjeta(p, h="h2", resumen=True):
+    u = f'/articulos/{p["slug"]}/'
+    return (f'<li class="it"><a href="{u}" tabindex="-1" aria-hidden="true"><div class="c"><img src="{p.get("image_balda", p["image"])}" alt="" width="460" height="215" loading="lazy"></div></a>'
+            f'<{h}><a href="{u}">{esc(p["title"])}</a></{h}>' + (f'<p class="sum">{esc(p["summary"])}</p>' if resumen else "")
+            + f'<p class="date">{fecha_cats(p)}</p></li>')
 
 def escribir(rel, contenido):
     f = ROOT / rel
@@ -132,19 +155,48 @@ for p in posts:
     for c in p["categories"]:
         assert c in CATEGORIAS, f"Categoría desconocida: {c}"
 
-# Portada
-lista = "\n".join(tarjeta(p) for p in posts[:PORTADA_MAX])
-mas = f'<p class="more"><a href="/articulos/">Ver los {len(posts)} artículos</a></p>' if len(posts) > PORTADA_MAX else ""
+# Portada: el cuarto, el último artículo en la tele y los siguientes en las baldas. En cada carga el
+# muñeco elige al azar uno de los seis últimos (sin repetir el anterior) y lo comenta a su lado.
+ult, balda = posts[0], posts[1:1 + PORTADA_BALDA]
+comenta = [FRASES.get(p["slug"], {}).get("portada", []) for p in posts[:PORTADA_BALDA]]
+hueco = '<p class="voz"></p>'
+mas = f'<p class="more"><a href="/articulos/">Ver los {len(posts)} artículos</a></p>'
+SORTEO = """<script>
+(function(){
+var F=__FRASES__,ops=[],antes='';
+F.forEach(function(f,i){if(f.length)ops.push(i)});
+if(!ops.length)return;
+try{antes=localStorage.getItem('cl-muneco')}catch(e){}
+if(ops.length>1)ops=ops.filter(function(i){return String(i)!==antes});
+var i=ops[Math.floor(Math.random()*ops.length)],f=F[i][Math.floor(Math.random()*F[i].length)];
+try{localStorage.setItem('cl-muneco',i)}catch(e){}
+var el=document.getElementById(i?'mu-balda':'mu-tele'),its=document.querySelectorAll('.est .it:not(.s)'),voz=el.querySelector('.voz');
+function di(){
+  var t=document.documentElement.dataset.theme,o=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  voz.textContent=typeof f==='string'?f:(o?f.oscuro:f.claro);
+}
+di();document.addEventListener('cl-luz',di);
+if(i&&its[i-1]){its[i-1].after(el);if(its[5])its[5].hidden=true}
+el.hidden=false;
+})();
+</script>""".replace("__FRASES__", json.dumps(comenta, ensure_ascii=False).replace("<", "\\u003c"))
 escribir("index.html", head("Codex Ludus | La memoria del videojuego, abierta a todos",
     "Sagas, historias de desarrollo y curiosidades de los videojuegos, contrastadas y con sus fuentes.", "/")
     + header("/") + f"""
-<main><div class="wrap">
-<h1>La memoria del videojuego, abierta a todos</h1>
-<p class="lede">Detrás de cada juego que nos marcó hay una historia que merece quedarse en algún sitio. Aquí las reunimos: de dónde vienen, cómo se hicieron y qué los hace únicos. Todo contrastado, con sus fuentes y sin candados.</p>
-<h2 class="section-title">Últimos artículos</h2>
-<ul class="post-list">
-{lista}
+<main class="portada"><div class="pared"><div class="wrap hero"><div class="voz"><h1>La memoria del videojuego, abierta a todos</h1>
+<p>Pasa y siéntate donde te deje el gato. Te cuento las historias que hay detrás de cada juego: de dónde vienen, cómo se hicieron y qué los hace únicos.</p></div>
+{CUARTO}</div><div class="fl"></div></div>
+<div class="wrap">
+<section class="tele"><a class="crt" href="/articulos/{ult["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{ult["image"]}" alt="" width="1280" height="800"><span class="bot"><i></i><i></i><b></b><b></b><b></b></span></a>
+<div><p class="date">Ahora en la tele, desde el {fecha(ult["date"]).rsplit(" de ", 1)[0]}</p>
+<h2><a href="/articulos/{ult["slug"]}/">{esc(ult["title"])}</a></h2>
+<p>{esc(ult["summary"])}</p>
+<div class="say plat" id="mu-tele" hidden>{muneco(70)}{hueco}</div></div></section>
+<ul class="est">
+{chr(10).join(tarjeta(p, resumen=False) for p in balda)}
+<li class="it s" id="mu-balda" hidden><div class="c"><div class="say">{muneco(76)}{hueco}</div></div></li>
 </ul>
+{SORTEO}
 {mas}
 </div></main>
 {FOOTER}
@@ -215,7 +267,7 @@ for c, desc in CATEGORIAS.items():
 <p class="crumbs"><a href="/categorias/">Categorías</a></p>
 <h1>{esc(c)}</h1>
 <p class="lede">{esc(desc)}</p>
-<ul class="post-list">
+<ul class="est">
 {cuerpo}
 </ul>
 {vacio}
@@ -268,6 +320,23 @@ for p, carpeta in [(x, "articulos") for x in posts] + [(x, "borradores") for x i
         com = m.group(0).rstrip("\n") + "\n"
         s = s[:m.start()] + s[m.end():]
         s = s.replace('<section class="sources"', com + '<section class="sources"', 1)
+    s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^>]*>', lambda m: FUENTES_SVG if "Inter Tight" in s else FUENTES, s, count=1)
+    # El muñeco dentro del artículo: se quitan los que hubiera y se ponen los de muneco.json
+    s = re.sub(r'<aside class="say plat.*?</aside>\n?', '', s, flags=re.S)
+    for n, c in enumerate(FRASES.get(p["slug"], {}).get("articulo", [])):
+        assert f'<h2 id="{c["tras"]}"' in s, f'{p["slug"]}: no existe el apartado {c["tras"]}'
+        ini = s.index(f'<h2 id="{c["tras"]}"')
+        fin = min(x for x in (s.find(t, ini + 4) for t in ("<h2", '<section class="', "</article>")) if x > 0)
+        if c.get("junto_a"):  # justo después del párrafo o la figura que contiene ese texto
+            t = s.index(c["junto_a"], ini, fin)
+            cierre = "</figure>" if s.rfind("<figure", ini, t) > s.rfind("</figure>", ini, t) else "</p>"
+            fin = s.index(cierre, t) + len(cierre)
+            fin += s[fin:fin + 1] == "\n"
+        s = (s[:fin] + f'<aside class="say plat{" inv" if n % 2 else ""}" aria-label="Comentario del muñeco">{muneco(62)}<p class="voz">{esc(c["texto"])}</p></aside>\n' + s[fin:])
+    # Comentarios: la pregunta la hace el muñeco desde su cuarto, y debajo va giscus
+    s = re.sub(r'<div class="cuarto-fin"><div class="voz">(.*?)<a class="btn" href="#comentar">.*?<!--/cuarto-fin-->', lambda m: m.group(1).rstrip("\n"), s, flags=re.S)
+    s = re.sub(r'(<section class="comments"[^>]*>\n?)(.*?)(\n?<p class="note")',
+               lambda m: f'{m.group(1)}<div class="cuarto-fin"><div class="voz">{m.group(2)}\n<a class="btn" href="#comentar">Dejar un comentario</a></div>\n{CUARTO}</div><div id="comentar"></div><!--/cuarto-fin-->{m.group(3)}', s, count=1, flags=re.S)
     s = re.sub(r'<section class="share".*?</section>\n?', '', s, flags=re.S)
     for ancla in ('<section class="comments"', '<section class="sources"', '</article>'):
         if ancla in s:

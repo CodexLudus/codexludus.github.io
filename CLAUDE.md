@@ -70,6 +70,16 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Estructura: el cómic primero (autores, historia, situación actual de la obra) y luego los juegos: plataformas, desarrolladores, particularidades jugables y una sinopsis muy corta. Cuantos más juegos, menos texto por juego.
 - Manga: las fuentes son más difíciles; contrastar con especial cuidado.
 
+## Diseño: el cuarto del muñeco (desde el 20 de diciembre de 2026)
+- La idea: el muñeco de píxeles vive en un cuarto con su tele, su lámpara y un gato naranja dormido (panza blanca con rayitas y manchita blanca en la frente: es el gato de Mincho, no cambiarlo). El dibujo está en plantillas/cuarto.svg y los colores, en las variables de style.css.
+- Modo claro: pared vainilla suave (nada de mostaza fuerte). Modo oscuro: "apagar la luz"; anochece en la ventana y solo queda encendida la lámpara.
+- Portada: el último artículo sale en la tele y los seis siguientes en baldas. En cada carga el muñeco comenta al azar uno de los seis últimos, sin repetir el de la carga anterior.
+- Cuando el muñeco comenta un artículo, siempre está de pie sobre una balda. En cada artículo sale 2 o 3 veces, sin cortar párrafos ni salir dos veces seguidas.
+- Sus frases están en muneco.json: "portada" (dos por artículo, que nombren el juego o el tema, porque no siempre cae justo al lado; pueden tener versión "claro" y "oscuro") y "articulo" (id del apartado en "tras" y, si hace falta, "junto_a" con un texto del párrafo tras el que debe salir). Con cada borrador nuevo se escriben también sus frases y se le enseñan a Mincho. Tono: guasón y corto, sin datos que no estén en el artículo. Un artículo sin frases sale sin muñeco.
+- Nada de notas firmadas por Mincho en la web.
+- Tipografías: Young Serif en títulos, Literata para leer, Grandstander solo para lo que dice el muñeco, menús y botones. El texto, siempre sobre fondo liso. Sin esquinas redondeadas, sombras ni degradados.
+- image_balda en posts.json (opcional): otra imagen para la balda si la principal se corta mal.
+
 ## Entrevistas y análisis
 - Son artículos como los demás: no tienen sección propia en la web, solo sus categorías ("Entrevistas" y "Análisis") para poder filtrarlos.
 - Salen de los juegos que los desarrolladores ceden al canal de YouTube. La entrevista se publica el día siguiente al short del juego.
@@ -87,7 +97,7 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 - Aviso en Telegram de vídeos de YouTube: .github/workflows/youtube.yml se ejecuta cada hora (minuto 17) y lanza .github/scripts/aviso_youtube.py, que lee el RSS del canal (@codexludus, ID UC_ucVUl0HPjRj8sdE-w-9vg) y publica cada vídeo nuevo con su miniatura, apuntándolo en .github/youtube-enviados.txt. El RSS solo muestra vídeos públicos, así que un vídeo programado se avisa cuando se hace público (con hasta una hora de retraso). La primera ejecución apunta los vídeos que ya hay sin avisar. Ojo: GitHub desactiva las tareas programadas de un repositorio público tras 60 días sin actividad; si pasa, se reactiva desde la pestaña Actions.
 
 ## Contador de visitas y pie animado
-- El pie de todas las páginas lleva un carril con un personaje de píxeles al que le pasan cosas al azar y, debajo, el número de visitas. El código está en assets/js/site.js y assets/css/style.css; el bloque HTML (ARCADE) en build.py.
+- El pie de todas las páginas lleva un carril con el muñeco, al que le pasan cosas al azar, y, en el suelo, los enlaces y el número de visitas. El código está en assets/js/site.js y assets/css/style.css; el bloque HTML (FOOTER) en build.py.
 - El número sale de un contador propio en Abacus (abacus.jasoncameron.dev, clave codexludus.github.io/visitas), no de GoatCounter: la lista EasyPrivacy de los bloqueadores corta goatcounter.com y el número no salía. Suma una visita por sesión del navegador (la primera página que se abre) y en el resto de páginas solo lee el total. Para que no cuenten las visitas de Mincho, se abre la web una vez con ?nocontar en cada navegador y dispositivo (se guarda en ese navegador; ?contar lo deshace; si se borran los datos del sitio, hay que repetirlo). Es gratis, sin cuenta; el contador caduca si pasa 6 meses sin ninguna visita.
 - GoatCounter (codexludus.goatcounter.com) sigue en el pie para las estadísticas, pero no se usa para el número.
 - build.py añade a style.css y site.js una huella de su contenido (?v=) para que los cambios lleguen al momento pese a la caché de 10 minutos de GitHub Pages.
