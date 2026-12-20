@@ -76,7 +76,14 @@ CSS_HREF = "/assets/css/style.css?v=" + _huella("assets/css/style.css")
 JS_SRC = "/assets/js/site.js?v=" + _huella("assets/js/site.js")
 
 # Modo claro/oscuro: se aplica antes de pintar la página para que no parpadee
-THEME_INIT = "<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>"
+# y se sortea cuál de los tres gatos de la casa duerme en el sillón (sin repetir el de la carga anterior)
+THEME_INIT = ("<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"
+              "(function(){var g=['naranja','tricolor','blanca'],a;try{a=localStorage.getItem('cl-gato')}catch(e){}"
+              "g=g.filter(function(x){return x!==a});g=g[Math.floor(Math.random()*g.length)];"
+              "document.documentElement.dataset.gato=g;try{localStorage.setItem('cl-gato',g)}catch(e){}})()</script>")
+def con_gato(t):
+    """El naranja es gato y las otras dos son gatas: el texto se adapta a quien esté en el sillón."""
+    return re.sub(r"\b([Ee]l) gato\b", lambda m: f'<span class="g-m">{m[1]} gato</span><span class="g-f">{"La" if m[1] == "El" else "la"} gata</span>', t)
 THEME_BTN = ('<button class="theme-toggle" type="button" aria-label="Apagar la luz" hidden>'
              '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8.5 3h7l4 10h-15Z" fill="currentColor"/><path d="M12 13v8M8 21h8" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>'
              '<span>Apagar la luz</span></button>')
@@ -184,7 +191,7 @@ escribir("index.html", head("Codex Ludus | La memoria del videojuego, abierta a 
     "Sagas, historias de desarrollo y curiosidades de los videojuegos, contrastadas y con sus fuentes.", "/")
     + header("/") + f"""
 <main class="portada"><div class="pared"><div class="wrap hero"><div class="voz"><h1>La memoria del videojuego, abierta a todos</h1>
-<p>Pasa y siéntate donde te deje el gato. Te cuento las historias que hay detrás de cada juego: de dónde vienen, cómo se hicieron y qué los hace únicos.</p></div>
+<p>Pasa y siéntate donde te deje {con_gato("el gato")}. Te cuento las historias que hay detrás de cada juego: de dónde vienen, cómo se hicieron y qué los hace únicos.</p></div>
 {CUARTO}</div><div class="fl"></div></div>
 <div class="wrap">
 <section class="tele"><a class="crt" href="/articulos/{ult["slug"]}/" tabindex="-1" aria-hidden="true"><img src="{ult["image"]}" alt="" width="1280" height="800"><span class="bot"><i></i><i></i><b></b><b></b><b></b></span></a>
@@ -332,7 +339,7 @@ for p, carpeta in [(x, "articulos") for x in posts] + [(x, "borradores") for x i
             cierre = "</figure>" if s.rfind("<figure", ini, t) > s.rfind("</figure>", ini, t) else "</p>"
             fin = s.index(cierre, t) + len(cierre)
             fin += s[fin:fin + 1] == "\n"
-        s = (s[:fin] + f'<aside class="say plat{" inv" if n % 2 else ""}" aria-label="Comentario del muñeco">{muneco(62)}<p class="voz">{esc(c["texto"])}</p></aside>\n' + s[fin:])
+        s = (s[:fin] + f'<aside class="say plat{" inv" if n % 2 else ""}" aria-label="Comentario del muñeco">{muneco(62)}<p class="voz">{con_gato(esc(c["texto"]))}</p></aside>\n' + s[fin:])
     # Comentarios: la pregunta la hace el muñeco desde su cuarto, y debajo va giscus
     s = re.sub(r'<div class="cuarto-fin"><div class="voz">(.*?)<a class="btn" href="#comentar">.*?<!--/cuarto-fin-->', lambda m: m.group(1).rstrip("\n"), s, flags=re.S)
     s = re.sub(r'(<section class="comments"[^>]*>\n?)(.*?)(\n?<p class="note")',

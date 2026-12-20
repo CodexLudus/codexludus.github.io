@@ -67,5 +67,13 @@
       {"tras": "so2", "junto_a": "Claude o Rena", "texto": "Claude o Rena. Llevo veinte minutos pensándolo y aún no he empezado."},
       {"tras": "so3", "junto_a": "vacaciones familiares", "texto": "Se va de vacaciones con la familia y mira cómo acaba. Yo, en el sillón con el gato."}
     ]
+  },
+  "entrevista-charlie-kill-fee": {
+    "portada": ["Discoteca, humo y alguien saliendo por la ventana. Kill Fee promete.", "Charlie hace Kill Fee él solo. Yo, solo, hago el ridículo."],
+    "articulo": [
+      {"tras": "kill-fee", "junto_a": "jugar al billar", "texto": "Billar a tiros. Bajito, que el gato está durmiendo."},
+      {"tras": "indie", "junto_a": "No soy un gran artista", "texto": "Dice que su pixel art no es muy bueno. Oye, que yo soy pixel art y tengo sentimientos."},
+      {"tras": "futuro", "junto_a": "compartir sus creaciones", "texto": "¿Un editor de niveles? Me pido uno con muchas baldas."}
+    ]
   }
 }

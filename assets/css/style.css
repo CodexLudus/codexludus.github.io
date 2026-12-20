@@ -62,6 +62,10 @@ main.portada{padding-block:0}
 .hero h1{font-size:46px;margin:0}
 .hero .voz p{font-weight:500;font-size:20px;margin:14px 0 0}
 .room{display:block;width:100%;height:auto}
+/* Los tres gatos: se ve el que sortea la cabecera (data-gato); sin JavaScript, el naranja */
+.gato.tricolor,.gato.blanca,[data-gato=tricolor] .gato.naranja,[data-gato=blanca] .gato.naranja,.g-f,[data-gato=tricolor] .g-m,[data-gato=blanca] .g-m{display:none}
+[data-gato=tricolor] .gato.tricolor,[data-gato=blanca] .gato.blanca{display:inline}
+[data-gato=tricolor] .g-f,[data-gato=blanca] .g-f{display:inline}
 .fl{background:var(--suelo);height:69px;margin-top:-69px}
 .tele{display:grid;grid-template-columns:7fr 5fr;gap:46px;align-items:center;padding-top:60px}
 .tele h2{font-size:38px;margin:14px 0}
