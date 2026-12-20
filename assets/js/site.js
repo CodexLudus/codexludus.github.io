@@ -93,7 +93,7 @@
       '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111',
       '4': '101101111001001', '5': '111100111001111', '6': '111100111101111', '7': '111001001001001',
       '8': '111101111101111', '9': '111101111001111', 'V': '101101101101010', 'I': '111010010010111',
-      'S': '111100111001111', 'T': '111010010010010', 'A': '010101111101101', '+': '000010111010000'
+      'S': '111100111001111', 'T': '111010010010010', 'A': '010101111101101', '+': '000010111010000', '-': '000000111000000'
     };
     function lienzo(w, h, px) {
       var svg = document.createElementNS(NS, 'svg');
@@ -153,27 +153,34 @@
     function poner(el, x, y, extra) { el.style.transform = 'translate(' + x + 'px,' + (-y) + 'px)' + (extra || ''); }
     function azar(a, b) { return a + Math.random() * (b - a); }
 
-    // Marcador
+    // Marcador: con null pinta rayas (todavía no hay dato); se puede llamar varias veces
+    var puesto = 0, obsMarcador = null, turno = 0;
     function marcador(n) {
       var p = caja.querySelector('.arcade-score'), digitos = caja.querySelector('.arcade-digits');
-      var largo = Math.max(6, String(n).length);
-      caja.querySelector('.arcade-label').appendChild(rotulo('VISITAS', 3));
-      caja.querySelector('.arcade-sr').textContent = n.toLocaleString('es-ES') + ' visitas';
+      var etiqueta = caja.querySelector('.arcade-label');
+      if (!etiqueta.firstChild) etiqueta.appendChild(rotulo('VISITAS', 3));
       p.hidden = false;
-      function cifra(v) { digitos.textContent = ''; digitos.appendChild(rotulo(String(v).padStart(largo, '0'), 5)); }
+      function pinta(txt) { digitos.textContent = ''; digitos.appendChild(rotulo(txt, 5)); }
+      if (n === null) { pinta('------'); return; }
+      var largo = Math.max(6, String(n).length), yo = ++turno;
+      caja.querySelector('.arcade-sr').textContent = n.toLocaleString('es-ES') + ' visitas';
+      function cifra(v) { puesto = v; pinta(String(v).padStart(largo, '0')); }
+      if (obsMarcador) { obsMarcador.disconnect(); obsMarcador = null; }
       if (quieto || !window.IntersectionObserver) { cifra(n); return; }
-      cifra(0);
-      var obs = new IntersectionObserver(function (e) {
-        if (!e[0].isIntersecting) return;
-        obs.disconnect();
+      var desde = puesto;
+      cifra(desde);
+      obsMarcador = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting || yo !== turno) return;
+        obsMarcador.disconnect();
         var t0 = performance.now();
         (function paso(t) {
-          var q = Math.min(1, (t - t0) / 1400);
-          cifra(Math.round(n * (1 - Math.pow(1 - q, 3))));
+          if (yo !== turno) return;
+          var q = Math.max(0, Math.min(1, (t - t0) / 1400));
+          cifra(Math.round(desde + (n - desde) * (1 - Math.pow(1 - q, 3))));
           if (q < 1) requestAnimationFrame(paso);
         })(t0);
       });
-      obs.observe(caja);
+      obsMarcador.observe(caja);
     }
 
     // Personaje y sucesos
@@ -377,14 +384,28 @@
         if (/[?&]contar\b/.test(q)) localStorage.removeItem('cl-nocontar');
         nueva = !sessionStorage.getItem('cl-visita') && !localStorage.getItem('cl-nocontar');
       } catch (e) {}
-      fetch(API + (nueva ? 'hit/' : 'get/') + CLAVE)
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) {
-          var n = j && parseInt(j.value, 10);
-          if (nueva && n > 0) { try { sessionStorage.setItem('cl-visita', '1'); } catch (e) {} }
-          if (n > 0) marcador(n);
-        })
-        .catch(function () {});
+      // Abacus a veces tarda varios segundos o falla: mientras llega el dato se ve el último total
+      // guardado en este navegador (o rayas si no hay) y, si hay error, se reintenta solo leyendo.
+      var ultimo = 0;
+      try { ultimo = parseInt(localStorage.getItem('cl-visitas'), 10) || 0; } catch (e) {}
+      marcador(ultimo > 0 ? ultimo : null);
+      function pedir(sumar, quedan) {
+        fetch(API + (sumar ? 'hit/' : 'get/') + CLAVE, { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (j) {
+            var n = parseInt(j.value, 10);
+            if (!(n > 0)) throw new Error('sin dato');
+            try {
+              if (sumar) sessionStorage.setItem('cl-visita', '1');
+              localStorage.setItem('cl-visitas', String(n));
+            } catch (e) {}
+            if (n !== ultimo) marcador(n);
+          })
+          .catch(function () {
+            if (quedan > 0) setTimeout(function () { pedir(false, quedan - 1); }, (4 - quedan) * 3000);
+          });
+      }
+      pedir(nueva, 3);
     }
   })();
 })();
