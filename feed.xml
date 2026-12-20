@@ -7,7 +7,16 @@
   <language>es-es</language>
   <atom:link href="https://codexludus.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://codexludus.github.io/assets/img/logo-canal.jpg</url><title>Codex Ludus</title><link>https://codexludus.github.io/</link></image>
-  <lastBuildDate>Fri, 18 Dec 2026 08:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 08:00:00 +0100</lastBuildDate>
+  <item>
+    <title>Cuarenta años repartiendo tortazos: Astérix y Obélix, del cómic al videojuego</title>
+    <link>https://codexludus.github.io/articulos/comic-asterix-obelix/</link>
+    <guid isPermaLink="true">https://codexludus.github.io/articulos/comic-asterix-obelix/</guid>
+    <pubDate>Sun, 20 Dec 2026 08:00:00 +0100</pubDate>
+    <category>Del cómic al videojuego</category>
+    <description>&lt;p&gt;&lt;img src=&quot;https://codexludus.github.io/assets/img/steam-1492310-shot0.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;&lt;p&gt;El tebeo de Goscinny y Uderzo y sus más de cuarenta videojuegos, de la Atari 2600 a Mission Babylon: cómo es cada uno, sus trofeos y dónde jugarlos hoy.&lt;/p&gt;</description>
+    <media:content url="https://codexludus.github.io/assets/img/steam-1492310-shot0.jpg" medium="image"/>
+  </item>
   <item>
     <title>Llegar sin haber ido: historia del viaje rápido</title>
     <link>https://codexludus.github.io/articulos/mecanica-viaje-rapido/</link>

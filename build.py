@@ -17,6 +17,7 @@ CATEGORIAS = {
     "Curiosidades": "Detalles poco conocidos, secretos, cameos y anécdotas contrastadas.",
     "Entrevistas": "Conversaciones con quienes hacen los juegos: estudios y desarrolladores cuentan su trabajo con sus propias palabras.",
     "Análisis": "Nuestra opinión sobre juegos que hemos jugado hasta el final. Si la clave nos la ha cedido el estudio, lo decimos desde el principio.",
+    "Del cómic al videojuego": "Cada domingo, un cómic y los videojuegos que salieron de él: tebeo europeo y español, cómic americano y manga.",
 }
 PORTADA_MAX = 10
 # Suscripción: canal de Telegram (sin @) y enlace de alta por email de follow.it.
