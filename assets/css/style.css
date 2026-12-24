@@ -70,7 +70,7 @@ main.portada{padding-block:0}
 .jg,[data-juego] .jg{display:none}
 html:not([data-juego]) .jg.bola,[data-juego=bola] .jg.bola,[data-juego=palas] .jg.palas,[data-juego=ladrillos] .jg.ladrillos,[data-juego=serpiente] .jg.serpiente,[data-juego=nave] .jg.nave,[data-juego=coche] .jg.coche,[data-juego=saltos] .jg.saltos{display:inline}
 .fl{background:var(--suelo);height:69px;margin-top:-69px}
-.tele{display:grid;grid-template-columns:7fr 5fr;gap:46px;align-items:center;padding-top:60px}
+.tele{display:grid;grid-template-columns:7fr 5fr;gap:46px;align-items:start;padding-top:60px}
 .tele h2{font-size:38px;margin:14px 0}
 .tele h2 a{color:inherit;text-decoration:none}
 .tele h2 a:hover,.it h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
