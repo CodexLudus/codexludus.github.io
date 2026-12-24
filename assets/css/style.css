@@ -66,6 +66,9 @@ main.portada{padding-block:0}
 .gato.tricolor,.gato.blanca,[data-gato=tricolor] .gato.naranja,[data-gato=blanca] .gato.naranja,.g-f,[data-gato=tricolor] .g-m,[data-gato=blanca] .g-m{display:none}
 [data-gato=tricolor] .gato.tricolor,[data-gato=blanca] .gato.blanca{display:inline}
 [data-gato=tricolor] .g-f,[data-gato=blanca] .g-f{display:inline}
+/* Los juegos de la tele del cuarto: se ve el que sortea la cabecera (data-juego); sin JavaScript, la bola */
+.jg,[data-juego] .jg{display:none}
+html:not([data-juego]) .jg.bola,[data-juego=bola] .jg.bola,[data-juego=palas] .jg.palas,[data-juego=ladrillos] .jg.ladrillos,[data-juego=serpiente] .jg.serpiente,[data-juego=nave] .jg.nave,[data-juego=coche] .jg.coche,[data-juego=saltos] .jg.saltos{display:inline}
 .fl{background:var(--suelo);height:69px;margin-top:-69px}
 .tele{display:grid;grid-template-columns:7fr 5fr;gap:46px;align-items:center;padding-top:60px}
 .tele h2{font-size:38px;margin:14px 0}

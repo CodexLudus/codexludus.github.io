@@ -72,6 +72,7 @@ Blog estático en GitHub Pages (https://codexludus.github.io) para compartir cul
 
 ## Diseño: el cuarto del muñeco (desde el 20 de diciembre de 2026)
 - La idea: el muñeco de píxeles vive en un cuarto con su tele, su lámpara y un gato dormido en el sillón. Son los tres gatos de Mincho y sale uno al azar en cada carga: el naranja (panza blanca con rayitas y manchita blanca en la frente), la tricolor y la blanca. No cambiarlos. En los textos se escribe "el gato" y build.py (con_gato) lo cambia a "la gata" cuando toca. El dibujo está en plantillas/cuarto.svg y los colores, en las variables de style.css.
+- En la tele del cuarto sale un jueguito al azar en cada carga, sin repetir el anterior (grupos "jg" de plantillas/cuarto.svg, lista en build.py y regla en style.css). Son dibujos propios y genéricos, a un solo color y muy sencillos, porque en el móvil la pantalla mide unos 70 píxeles; nada de personajes ni juegos reconocibles.
 - Modo claro: pared vainilla suave (nada de mostaza fuerte). Modo oscuro: "apagar la luz"; anochece en la ventana y solo queda encendida la lámpara.
 - Portada: el último artículo sale en la tele y los seis siguientes en baldas. En cada carga el muñeco comenta al azar uno de los seis últimos, sin repetir el de la carga anterior.
 - Cuando el muñeco comenta un artículo, siempre está de pie sobre una balda. En cada artículo sale 2 o 3 veces, sin cortar párrafos ni salir dos veces seguidas.

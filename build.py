@@ -77,10 +77,13 @@ JS_SRC = "/assets/js/site.js?v=" + _huella("assets/js/site.js")
 
 # Modo claro/oscuro: se aplica antes de pintar la página para que no parpadee
 # y se sortea cuál de los tres gatos de la casa duerme en el sillón (sin repetir el de la carga anterior)
+# y a qué juego está jugando el muñeco en la tele (los dibujos, en plantillas/cuarto.svg)
 THEME_INIT = ("<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"
-              "(function(){var g=['naranja','tricolor','blanca'],a;try{a=localStorage.getItem('cl-gato')}catch(e){}"
+              "(function(){function s(k,g){var a;try{a=localStorage.getItem('cl-'+k)}catch(e){}"
               "g=g.filter(function(x){return x!==a});g=g[Math.floor(Math.random()*g.length)];"
-              "document.documentElement.dataset.gato=g;try{localStorage.setItem('cl-gato',g)}catch(e){}})()</script>")
+              "document.documentElement.dataset[k]=g;try{localStorage.setItem('cl-'+k,g)}catch(e){}}"
+              "s('gato',['naranja','tricolor','blanca']);"
+              "s('juego',['bola','palas','ladrillos','serpiente','nave','coche','saltos'])})()</script>")
 def con_gato(t):
     """El naranja es gato y las otras dos son gatas: el texto se adapta a quien esté en el sillón."""
     return re.sub(r"\b([Ee]l) gato\b", lambda m: f'<span class="g-m">{m[1]} gato</span><span class="g-f">{"La" if m[1] == "El" else "la"} gata</span>', t)
