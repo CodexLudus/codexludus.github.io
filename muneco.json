@@ -1,79 +1,241 @@
 {
   "comic-asterix-obelix": {
-    "portada": ["Más de cuarenta juegos de Astérix. Menuda poción.", "Astérix reparte desde la Atari 2600. Los romanos, cobrando."],
+    "portada": [
+      "Más de cuarenta juegos de Astérix. Menuda poción.",
+      "Astérix reparte desde la Atari 2600. Los romanos, cobrando."
+    ],
     "articulo": [
-      {"tras": "ochenta", "junto_a": "cabeza del galo", "texto": "Astérix por fuera y demonio de Tasmania por dentro. Eso sí que es un disfraz."},
-      {"tras": "sega-konami", "junto_a": "el dibujante lo vetó", "texto": "Uderzo dijo que ninjas no, y ninjas no hubo."},
-      {"tras": "microids", "junto_a": "onomatopeyas incluidas", "texto": "Tortazos con onomatopeya. Yo me caigo de la balda y solo hago «plof»."}
+      {
+        "tras": "ochenta",
+        "junto_a": "cabeza del galo",
+        "texto": "Astérix por fuera y demonio de Tasmania por dentro. Eso sí que es un disfraz."
+      },
+      {
+        "tras": "sega-konami",
+        "junto_a": "el dibujante lo vetó",
+        "texto": "Uderzo dijo que ninjas no, y ninjas no hubo."
+      },
+      {
+        "tras": "microids",
+        "junto_a": "onomatopeyas incluidas",
+        "texto": "Tortazos con onomatopeya. Yo me caigo de la balda y solo hago «plof»."
+      }
     ]
   },
   "mecanica-viaje-rapido": {
-    "portada": ["Viaje rápido: de los zancudos de Morrowind a una caja de cartón.", "Yo el viaje rápido lo hago saltando de balda en balda."],
+    "portada": [
+      "Viaje rápido: de los zancudos de Morrowind a una caja de cartón.",
+      "Yo el viaje rápido lo hago saltando de balda en balda."
+    ],
     "articulo": [
-      {"tras": "necesidad", "junto_a": "69 horas", "texto": "69 horas andando. Y yo que cruzo el pie de la página y ya lo llamo excursión."},
-      {"tras": "darksouls", "texto": "Te dan el atajo cuando ya te sabes el camino. Muy de Dark Souls."},
-      {"tras": "mgsv", "junto_a": "La caja de cartón es el chiste", "texto": "Yo quepo en una caja. Lo digo por si alguien me quiere enviar a algún sitio."}
+      {
+        "tras": "necesidad",
+        "junto_a": "69 horas",
+        "texto": "69 horas andando. Y yo que cruzo el pie de la página y ya lo llamo excursión."
+      },
+      {
+        "tras": "darksouls",
+        "texto": "Te dan el atajo cuando ya te sabes el camino. Muy de Dark Souls."
+      },
+      {
+        "tras": "mgsv",
+        "junto_a": "La caja de cartón es el chiste",
+        "texto": "Yo quepo en una caja. Lo digo por si alguien me quiere enviar a algún sitio."
+      }
     ]
   },
   "saga-ridge-racer": {
-    "portada": ["En Ridge Racer derrapan de lado. Yo, de morros.", "El de Ridge Racer se lee con el volante en la mano."],
+    "portada": [
+      "En Ridge Racer derrapan de lado. Yo, de morros.",
+      "El de Ridge Racer se lee con el volante en la mano."
+    ],
     "articulo": [
-      {"tras": "como-se-juega", "junto_a": "sale de lado", "texto": "Soltar, girar y acelerar. Lo he probado en la balda y he acabado en el suelo."},
-      {"tras": "playstation", "junto_a": "mientras cargaba el disco", "texto": "Un juego para esperar a que cargue el juego. Eso es cuidar a la gente."},
-      {"tras": "hd", "texto": "Consola nueva, Ridge Racer nuevo. Casi venía con el plástico."}
+      {
+        "tras": "como-se-juega",
+        "junto_a": "sale de lado",
+        "texto": "Soltar, girar y acelerar. Lo he probado en la balda y he acabado en el suelo."
+      },
+      {
+        "tras": "playstation",
+        "junto_a": "mientras cargaba el disco",
+        "texto": "Un juego para esperar a que cargue el juego. Eso es cuidar a la gente."
+      },
+      {
+        "tras": "hd",
+        "texto": "Consola nueva, Ridge Racer nuevo. Casi venía con el plástico."
+      }
     ]
   },
   "estudio-team-cherry": {
-    "portada": ["Los de Hollow Knight: un estudio pequeño y unos bichos enormes.", "La de Silksong sí que salta. Yo hago lo que puedo."],
+    "portada": [
+      "Los de Hollow Knight: un estudio pequeño y unos bichos enormes.",
+      "La de Silksong sí que salta. Yo hago lo que puedo."
+    ],
     "articulo": [
-      {"tras": "hungry-knight", "junto_a": "La idea encaja con el tema", "texto": "Comer cada pocos segundos. El gato de mi cuarto lo firma ahora mismo."},
-      {"tras": "silksong", "junto_a": "Iba a ser un contenido descargable", "texto": "Iba a ser un extra y acabó siendo un juego entero. Se les fue la mano, y menos mal."},
-      {"tras": "curiosidades", "junto_a": "Trello", "texto": "Sin Trello ni Jira. Yo me organizo igual: salto y ya veremos."}
+      {
+        "tras": "hungry-knight",
+        "junto_a": "La idea encaja con el tema",
+        "texto": "Comer cada pocos segundos. El gato de mi cuarto lo firma ahora mismo."
+      },
+      {
+        "tras": "silksong",
+        "junto_a": "Iba a ser un contenido descargable",
+        "texto": "Iba a ser un extra y acabó siendo un juego entero. Se les fue la mano, y menos mal."
+      },
+      {
+        "tras": "curiosidades",
+        "junto_a": "Trello",
+        "texto": "Sin Trello ni Jira. Yo me organizo igual: salto y ya veremos."
+      }
     ]
   },
   "saga-fear": {
-    "portada": [{"claro": "El de F.E.A.R., mejor con la luz encendida.", "oscuro": "¿F.E.A.R. con la luz apagada? Qué valiente."}],
+    "portada": [
+      {
+        "claro": "El de F.E.A.R., mejor con la luz encendida.",
+        "oscuro": "¿F.E.A.R. con la luz apagada? Qué valiente."
+      }
+    ],
     "articulo": [
-      {"tras": "nombre", "junto_a": "Name Your Fear", "texto": "Haces el juego y no puedes usar su nombre. A mí ni me han puesto uno."},
-      {"tras": "fear", "junto_a": "La atmósfera viene", "texto": "Voy a encender la lámpara. Es por el gato, ¿eh? No por mí."},
-      {"tras": "online", "texto": "Servidores apagados y ya no se puede jugar. Eso sí que da miedo."}
+      {
+        "tras": "nombre",
+        "junto_a": "Name Your Fear",
+        "texto": "Haces el juego y no puedes usar su nombre. A mí ni me han puesto uno."
+      },
+      {
+        "tras": "fear",
+        "junto_a": "La atmósfera viene",
+        "texto": "Voy a encender la lámpara. Es por el gato, ¿eh? No por mí."
+      },
+      {
+        "tras": "online",
+        "texto": "Servidores apagados y ya no se puede jugar. Eso sí que da miedo."
+      }
     ]
   },
   "gunpei-yokoi": {
-    "portada": ["Yokoi entró a arreglar máquinas de naipes. Mira cómo acabó.", "Game Boy, cruceta, Game & Watch... Yokoi no paraba."],
+    "portada": [
+      "Yokoi entró a arreglar máquinas de naipes. Mira cómo acabó.",
+      "Game Boy, cruceta, Game & Watch... Yokoi no paraba."
+    ],
     "articulo": [
-      {"tras": "kioto", "texto": "O sea, que entró a engrasar la máquina de las cartas."},
-      {"tras": "game-watch", "junto_a": "Cómo se aprovechaba un chip", "texto": "Un malabarista con 44 segmentos. Yo tengo 31 píxeles y se me cae todo."},
-      {"tras": "game-boy", "junto_a": "Entonces estamos bien", "texto": "¿En blanco y negro? Yo soy de un solo color y aquí sigo."}
+      {
+        "tras": "kioto",
+        "texto": "O sea, que entró a engrasar la máquina de las cartas."
+      },
+      {
+        "tras": "game-watch",
+        "junto_a": "Cómo se aprovechaba un chip",
+        "texto": "Un malabarista con 44 segmentos. Yo tengo 31 píxeles y se me cae todo."
+      },
+      {
+        "tras": "game-boy",
+        "junto_a": "Entonces estamos bien",
+        "texto": "¿En blanco y negro? Yo soy de un solo color y aquí sigo."
+      }
     ]
   },
   "saga-super-sidekicks": {
     "articulo": [
-      {"tras": "como-se-juega", "junto_a": "dos o tres botones", "texto": "Dos o tres botones. Yo solo tengo el de saltar y ya me lío."},
-      {"tras": "ss1", "junto_a": "seudónimos", "texto": "Todos firmando con seudónimo. Yo firmaría, pero no me llega la mano al boli."},
-      {"tras": "ngc98", "junto_a": "nombres inventados", "texto": "Rosa en vez de Ronaldo. Y todos sabíamos perfectamente quién era."}
+      {
+        "tras": "como-se-juega",
+        "junto_a": "dos o tres botones",
+        "texto": "Dos o tres botones. Yo solo tengo el de saltar y ya me lío."
+      },
+      {
+        "tras": "ss1",
+        "junto_a": "seudónimos",
+        "texto": "Todos firmando con seudónimo. Yo firmaría, pero no me llega la mano al boli."
+      },
+      {
+        "tras": "ngc98",
+        "junto_a": "nombres inventados",
+        "texto": "Rosa en vez de Ronaldo. Y todos sabíamos perfectamente quién era."
+      }
     ]
   },
   "estudio-dont-nod": {
     "articulo": [
-      {"tras": "lis", "junto_a": "rebobinar el tiempo", "texto": "Rebobinar el tiempo. Yo lo gastaría entero en repetir saltos."},
-      {"tras": "vampyr", "junto_a": "juramento de médico", "texto": "Médico y vampiro. La consulta, solo de noche."},
-      {"tras": "jusant", "junto_a": "Es escalada pura", "texto": "Yo también escalo: de balda en balda y sin pitones."}
+      {
+        "tras": "lis",
+        "junto_a": "rebobinar el tiempo",
+        "texto": "Rebobinar el tiempo. Yo lo gastaría entero en repetir saltos."
+      },
+      {
+        "tras": "vampyr",
+        "junto_a": "juramento de médico",
+        "texto": "Médico y vampiro. La consulta, solo de noche."
+      },
+      {
+        "tras": "jusant",
+        "junto_a": "Es escalada pura",
+        "texto": "Yo también escalo: de balda en balda y sin pitones."
+      }
     ]
   },
   "saga-star-ocean": {
     "articulo": [
-      {"tras": "tri-ace", "junto_a": "tres ases", "texto": "Tres ases, y ninguno en la manga."},
-      {"tras": "so2", "junto_a": "Claude o Rena", "texto": "Claude o Rena. Llevo veinte minutos pensándolo y aún no he empezado."},
-      {"tras": "so3", "junto_a": "vacaciones familiares", "texto": "Se va de vacaciones con la familia y mira cómo acaba. Yo, en el sillón con el gato."}
+      {
+        "tras": "tri-ace",
+        "junto_a": "tres ases",
+        "texto": "Tres ases, y ninguno en la manga."
+      },
+      {
+        "tras": "so2",
+        "junto_a": "Claude o Rena",
+        "texto": "Claude o Rena. Llevo veinte minutos pensándolo y aún no he empezado."
+      },
+      {
+        "tras": "so3",
+        "junto_a": "vacaciones familiares",
+        "texto": "Se va de vacaciones con la familia y mira cómo acaba. Yo, en el sillón con el gato."
+      }
     ]
   },
   "entrevista-charlie-kill-fee": {
-    "portada": ["Discoteca, humo y alguien saliendo por la ventana. Kill Fee promete.", "Charlie hace Kill Fee él solo. Yo, solo, hago el ridículo."],
+    "portada": [
+      "Discoteca, humo y alguien saliendo por la ventana. Kill Fee promete.",
+      "Charlie hace Kill Fee él solo. Yo, solo, hago el ridículo."
+    ],
     "articulo": [
-      {"tras": "kill-fee", "junto_a": "jugar al billar", "texto": "Billar a tiros. Bajito, que el gato está durmiendo."},
-      {"tras": "indie", "junto_a": "No soy un gran artista", "texto": "Dice que su pixel art no es muy bueno. Oye, que yo soy pixel art y tengo sentimientos."},
-      {"tras": "futuro", "junto_a": "compartir sus creaciones", "texto": "¿Un editor de niveles? Me pido uno con muchas baldas."}
+      {
+        "tras": "kill-fee",
+        "junto_a": "jugar al billar",
+        "texto": "Billar a tiros. Bajito, que el gato está durmiendo."
+      },
+      {
+        "tras": "indie",
+        "junto_a": "No soy un gran artista",
+        "texto": "Dice que su pixel art no es muy bueno. Oye, que yo soy pixel art y tengo sentimientos."
+      },
+      {
+        "tras": "futuro",
+        "junto_a": "compartir sus creaciones",
+        "texto": "¿Un editor de niveles? Me pido uno con muchas baldas."
+      }
+    ]
+  },
+  "curiosidad-juegos-nochebuena": {
+    "portada": [
+      "Seis juegos que pasan en Nochebuena. Ninguno llega al turrón.",
+      "En Nochebuena, Batman trabaja. Yo también, pero en una balda."
+    ],
+    "articulo": [
+      {
+        "tras": "batman",
+        "junto_a": "cascabeles inspirados",
+        "texto": "Ocho asesinos por Nochebuena. Y tú quejándote de que vienen los primos."
+      },
+      {
+        "tras": "metal-gear-2",
+        "junto_a": "la deja plantada",
+        "texto": "Promete que va a cenar y no aparece. En mi balda eso se recuerda todo el año."
+      },
+      {
+        "tras": "tattletail",
+        "junto_a": "agitarla también hace ruido",
+        "texto": "Un muñeco que no se calla. No sé de quién me hablas."
+      }
     ]
   }
 }
