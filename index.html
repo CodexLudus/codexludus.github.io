@@ -51,8 +51,9 @@
 </ul>
 <script>
 (function(){
-var F=[["Seis juegos que pasan en Nochebuena. Ninguno llega al turrón.", "En Nochebuena, Batman trabaja. Yo también, pero en una balda."], ["Más de cuarenta juegos de Astérix. Menuda poción.", "Astérix reparte desde la Atari 2600. Los romanos, cobrando."], ["Viaje rápido: de los zancudos de Morrowind a una caja de cartón.", "Yo el viaje rápido lo hago saltando de balda en balda."], ["En Ridge Racer derrapan de lado. Yo, de morros.", "El de Ridge Racer se lee con el volante en la mano."], ["Los de Hollow Knight: un estudio pequeño y unos bichos enormes.", "La de Silksong sí que salta. Yo hago lo que puedo."], [{"claro": "El de F.E.A.R., mejor con la luz encendida.", "oscuro": "¿F.E.A.R. con la luz apagada? Qué valiente."}]],ops=[],antes='';
-F.forEach(function(f,i){if(f.length)ops.push(i)});
+var F=[["Seis juegos que pasan en Nochebuena. Ninguno llega al turrón.", "En Nochebuena, Batman trabaja. Yo también, pero en una balda."], ["Más de cuarenta juegos de Astérix. Menuda poción.", "Astérix reparte desde la Atari 2600. Los romanos, cobrando."], ["Viaje rápido: de los zancudos de Morrowind a una caja de cartón.", "Yo el viaje rápido lo hago saltando de balda en balda."], ["En Ridge Racer derrapan de lado. Yo, de morros.", "El de Ridge Racer se lee con el volante en la mano."], ["Los de Hollow Knight: un estudio pequeño y unos bichos enormes.", "La de Silksong sí que salta. Yo hago lo que puedo."], [{"claro": "El de F.E.A.R., mejor con la luz encendida.", "oscuro": "¿F.E.A.R. con la luz apagada? Qué valiente."}]],ops=[],antes='',cols=getComputedStyle(document.querySelector('.est')).gridTemplateColumns.split(' ').length;
+// El último de cada fila no se comenta: el muñeco caería en la fila de abajo, lejos de su artículo
+F.forEach(function(f,i){if(f.length&&(!i||cols<2||i%cols))ops.push(i)});
 if(!ops.length)return;
 try{antes=localStorage.getItem('cl-muneco')}catch(e){}
 if(ops.length>1)ops=ops.filter(function(i){return String(i)!==antes});

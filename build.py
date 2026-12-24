@@ -166,15 +166,17 @@ for p in posts:
         assert c in CATEGORIAS, f"Categoría desconocida: {c}"
 
 # Portada: el cuarto, el último artículo en la tele y los siguientes en las baldas. En cada carga el
-# muñeco elige al azar uno de los seis últimos (sin repetir el anterior) y lo comenta a su lado.
+# muñeco elige al azar uno de los seis últimos (sin repetir el anterior) y lo comenta a su lado,
+# siempre en la misma fila.
 ult, balda = posts[0], posts[1:1 + PORTADA_BALDA]
 comenta = [FRASES.get(p["slug"], {}).get("portada", []) for p in posts[:PORTADA_BALDA]]
 hueco = '<p class="voz"></p>'
 mas = f'<p class="more"><a href="/articulos/">Ver los {len(posts)} artículos</a></p>'
 SORTEO = """<script>
 (function(){
-var F=__FRASES__,ops=[],antes='';
-F.forEach(function(f,i){if(f.length)ops.push(i)});
+var F=__FRASES__,ops=[],antes='',cols=getComputedStyle(document.querySelector('.est')).gridTemplateColumns.split(' ').length;
+// El último de cada fila no se comenta: el muñeco caería en la fila de abajo, lejos de su artículo
+F.forEach(function(f,i){if(f.length&&(!i||cols<2||i%cols))ops.push(i)});
 if(!ops.length)return;
 try{antes=localStorage.getItem('cl-muneco')}catch(e){}
 if(ops.length>1)ops=ops.filter(function(i){return String(i)!==antes});
