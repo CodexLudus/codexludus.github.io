@@ -7,3 +7,4 @@ estudio-team-cherry
 saga-ridge-racer
 mecanica-viaje-rapido
 comic-asterix-obelix
+curiosidad-juegos-nochebuena
