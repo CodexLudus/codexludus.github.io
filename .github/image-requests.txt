@@ -39,3 +39,6 @@ url: assets/img/ps-rave-title.jpg https://image.api.playstation.com/vulcan/ap/rn
 url: assets/img/ps-r4-title.jpg https://image.api.playstation.com/vulcan/ap/rnd/202303/0909/83dd37239151b233d3e3f1849539f5632c685c27b4d071aa.jpg?w=1280
 url: assets/img/ps-rr2psp-menu.jpg https://image.api.playstation.com/vulcan/ap/rnd/202204/2602/v1YsxUwvmAB83mbaNgOSG1Ob.jpg?w=1280
 url: assets/img/cm-ridge-racer-full-scale.jpg https://upload.wikimedia.org/wikipedia/commons/5/57/Ridge_racer_full_scale_stockton.jpg
+url: assets/img/ms-the-darkness-art.jpg https://store-images.s-microsoft.com/image/apps.59468.64633042395266327.fe3e8dcd-b3e6-4d8d-9f78-12af478ef113.2fbaf632-009e-4199-a44f-0ac4b2a171e9?w=1280&q=85&format=jpg
+url: assets/img/ms-the-darkness-shot1.jpg https://store-images.s-microsoft.com/image/apps.16381.64633042395266327.fe3e8dcd-b3e6-4d8d-9f78-12af478ef113.42bdca4e-5013-4622-a9c2-b80fb04cc1ea?w=1280&q=85&format=jpg
+url: assets/img/ms-the-darkness-shot2.jpg https://store-images.s-microsoft.com/image/apps.55333.64633042395266327.fe3e8dcd-b3e6-4d8d-9f78-12af478ef113.13b2848e-fb38-4678-809e-e0f933c330e4?w=1280&q=85&format=jpg

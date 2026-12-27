@@ -1,4 +1,12 @@
 {
+  "comic-the-darkness": {
+    "portada": ["The Darkness va de reventar bombillas. Mi lámpara, ni tocarla.", "Jackie Estacado heredó un demonio. Yo, una balda."],
+    "articulo": [
+      {"tras": "numeros", "junto_a": "Coleccionar los noventa era caro", "texto": "Once portadas para un solo tebeo. Y yo con la misma cara desde que me dibujaron."},
+      {"tras": "juego-uno", "junto_a": "te da una razón para quedarte", "texto": "Dos horas en el sofá sin moverse. El gato lo hace a diario y nadie le da un premio."},
+      {"tras": "juego-dos", "junto_a": "te alumbran te quedas sin poderes", "texto": "Un foco en la cara y se acabó la fiesta. Como cuando alguien enciende la luz del pasillo."}
+    ]
+  },
   "comic-asterix-obelix": {
     "portada": [
       "Más de cuarenta juegos de Astérix. Menuda poción.",
