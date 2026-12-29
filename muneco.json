@@ -1,10 +1,48 @@
 {
-  "comic-the-darkness": {
-    "portada": ["The Darkness va de reventar bombillas. Mi lámpara, ni tocarla.", "Jackie Estacado heredó un demonio. Yo, una balda."],
+  "unepic-fran": {
+    "portada": [
+      "Unepic Fran quería ser cirujano. Los pacientes, a salvo.",
+      "El creador de UnEpic descansa de programar... programando."
+    ],
     "articulo": [
-      {"tras": "numeros", "junto_a": "Coleccionar los noventa era caro", "texto": "Once portadas para un solo tebeo. Y yo con la misma cara desde que me dibujaron."},
-      {"tras": "juego-uno", "junto_a": "te da una razón para quedarte", "texto": "Dos horas en el sofá sin moverse. El gato lo hace a diario y nadie le da un premio."},
-      {"tras": "juego-dos", "junto_a": "te alumbran te quedas sin poderes", "texto": "Un foco en la cara y se acabó la fiesta. Como cuando alguien enciende la luz del pasillo."}
+      {
+        "tras": "ubisoft",
+        "junto_a": "encasillado en los coches",
+        "texto": "Cinco años haciendo rallies sin que te gusten los coches. Eso sí que es una prueba de resistencia."
+      },
+      {
+        "tras": "unepic",
+        "junto_a": "regalo de cumpleaños",
+        "texto": "Yo por mi cumpleaños pedí un píxel más. Sigo esperando."
+      },
+      {
+        "tras": "unmetal",
+        "junto_a": "antes de que se desangre",
+        "texto": "Le disparas y luego le pones una tirita. Al final algo de médico sí que tenía."
+      }
+    ]
+  },
+  "comic-the-darkness": {
+    "portada": [
+      "The Darkness va de reventar bombillas. Mi lámpara, ni tocarla.",
+      "Jackie Estacado heredó un demonio. Yo, una balda."
+    ],
+    "articulo": [
+      {
+        "tras": "numeros",
+        "junto_a": "Coleccionar los noventa era caro",
+        "texto": "Once portadas para un solo tebeo. Y yo con la misma cara desde que me dibujaron."
+      },
+      {
+        "tras": "juego-uno",
+        "junto_a": "te da una razón para quedarte",
+        "texto": "Dos horas en el sofá sin moverse. El gato lo hace a diario y nadie le da un premio."
+      },
+      {
+        "tras": "juego-dos",
+        "junto_a": "te alumbran te quedas sin poderes",
+        "texto": "Un foco en la cara y se acabó la fiesta. Como cuando alguien enciende la luz del pasillo."
+      }
     ]
   },
   "comic-asterix-obelix": {
