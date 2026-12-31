@@ -283,5 +283,28 @@
         "texto": "Un muñeco que no se calla. No sé de quién me hablas."
       }
     ]
+  },
+  "curiosidad-juegos-nochevieja": {
+    "portada": [
+      "Siete juegos en Nochevieja. En casi todos se atragantan antes de las uvas.",
+      "Ridge Racer Type 4 recibe el año 2000 a fondo. Yo, subido a una balda."
+    ],
+    "articulo": [
+      {
+        "tras": "batman",
+        "junto_a": "cubitos",
+        "texto": "Una fiesta con hielo de sobra. Lo que falta es quien se lo tome."
+      },
+      {
+        "tras": "ridge-racer",
+        "junto_a": "no has levantado el pie",
+        "texto": "Yo a esa hora estoy pelando uvas. Doce. Soy pequeño, tardo."
+      },
+      {
+        "tras": "hypnospace",
+        "junto_a": "aquel chaval",
+        "texto": "Internet durmiendo. Si se navega durmiendo, el gato es quien más horas lleva en internet."
+      }
+    ]
   }
 }
